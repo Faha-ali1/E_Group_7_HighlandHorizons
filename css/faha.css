@@ -604,3 +604,57 @@ body {
     padding: 1.75rem;
   }
 }
+
+/* ==========================================================================
+   ABOUT US PAGE (pages/about.html)
+   ========================================================================== */
+
+/* Keep footer pushed to the bottom and add generous white space around content */
+.hh-about-main {
+  flex: 1 0 auto;
+  padding: 4rem 1rem 4.5rem;
+}
+
+/* Narrow centered column for both sections */
+.hh-about-container {
+  max-width: 640px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* Large vertical gap between OUR STORY and OUR MISSION */
+.hh-about-section + .hh-about-section {
+  margin-top: 4.5rem;
+}
+
+/* Centered uppercase section headings using existing forest green token */
+.hh-about-heading {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--hh-forest-green);
+  margin-bottom: 1.25rem;
+}
+
+/* Clean, readable paragraph text using existing olive green token */
+.hh-about-text {
+  font-size: 0.98rem;
+  line-height: 1.85;
+  color: var(--hh-olive-green);
+  margin-bottom: 0;
+}
+
+@media (min-width: 768px) {
+  .hh-about-main {
+    padding: 6rem 1.5rem 6.5rem;
+  }
+
+  .hh-about-section + .hh-about-section {
+    margin-top: 7rem;
+  }
+
+  .hh-about-text {
+    font-size: 1.05rem;
+  }
+}
