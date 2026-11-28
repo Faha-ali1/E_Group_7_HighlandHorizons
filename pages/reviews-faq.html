@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traveller Reviews &amp; FAQ — Highland Horizons</title>
+
+  <!-- Bootstrap 5.3.3 CSS (exact CDN link and integrity hash from header-footer-preview.html) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <!-- Shared site layout styles, then page-specific styles -->
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/reviews-faq.css">
+</head>
+<body data-base-path=".." data-hh-active-page="reviews-faq">
+  <!-- Shared Header Placeholder (injected by layout.js) -->
+  <div id="site-header"></div>
+
+  <main class="hh-reviews-main">
+    <div class="container hh-reviews-container">
+
+      <!-- ================================================================
+           SECTION 1: TRAVELLER REVIEWS
+           ================================================================ -->
+      <section class="hh-reviews-section" aria-labelledby="reviewsHeading">
+        <h1 id="reviewsHeading" class="hh-page-heading">Traveller Reviews</h1>
+
+        <!-- Rating Summary Card (populated dynamically by reviews-faq.js) -->
+        <div class="hh-summary-card" aria-label="Overall rating summary">
+          <div class="hh-summary-score">
+            <p id="averageRatingValue" class="hh-average-number mb-1">0.0</p>
+            <div
+              id="averageRatingStars"
+              class="hh-summary-stars"
+              role="img"
+              aria-label="Average rating"
+            ></div>
+            <p id="totalReviewsText" class="hh-summary-count mb-0">Based on 0 reviews</p>
+          </div>
+
+          <div id="ratingBarsContainer" class="hh-summary-bars" aria-label="Rating breakdown">
+            <!-- 5-to-1 star breakdown bars rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Filter & Write a Review Action Row -->
+        <div class="hh-controls-row">
+          <div class="hh-filter-wrap">
+            <label for="ratingFilter" class="visually-hidden">Filter reviews by star rating</label>
+            <select id="ratingFilter" class="form-select hh-filter-select" aria-label="Filter reviews by rating">
+              <option value="all">All ratings</option>
+              <option value="5">5 stars</option>
+              <option value="4">4 stars</option>
+              <option value="3">3 stars</option>
+              <option value="2">2 stars</option>
+              <option value="1">1 star</option>
+            </select>
+          </div>
+
+          <button
+            type="button"
+            id="openReviewModalBtn"
+            class="btn hh-write-btn"
+            data-bs-toggle="modal"
+            data-bs-target="#writeReviewModal"
+          >
+            Write a review
+          </button>
+        </div>
+
+        <!-- Success Banner (shown after a new review is submitted) -->
+        <div
+          id="reviewSuccessBanner"
+          class="hh-success-banner"
+          role="status"
+          aria-live="polite"
+          hidden
+        >
+          <p id="reviewSuccessMessage" class="mb-0"></p>
+          <button
+            type="button"
+            id="dismissSuccessBtn"
+            class="hh-banner-dismiss"
+            aria-label="Dismiss message"
+          >
+            &times;
+          </button>
+        </div>
+
+        <!-- Reviews List Container (populated dynamically by reviews-faq.js) -->
+        <div id="reviewsList" class="hh-reviews-list" aria-live="polite">
+          <!-- Review cards or empty-state message rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ================================================================
+           SECTION 2: FREQUENTLY ASKED QUESTIONS
+           ================================================================ -->
+      <section class="hh-faq-section" aria-labelledby="faqHeading">
+        <h2 id="faqHeading" class="hh-section-heading">Frequently Asked Questions</h2>
+
+        <div id="faqAccordion" class="hh-faq-list">
+          <!-- FAQ items rendered dynamically by reviews-faq.js -->
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ====================================================================
+       WRITE A REVIEW MODAL (Bootstrap 5.3.3 Modal)
+       ==================================================================== -->
+  <div
+    class="modal fade"
+    id="writeReviewModal"
+    tabindex="-1"
+    aria-labelledby="writeReviewModalLabel"
+    aria-hidden="true"
+  >
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content hh-modal-content">
+        <div class="modal-header hh-modal-header">
+          <h2 class="modal-title hh-modal-title" id="writeReviewModalLabel">Write a review</h2>
+          <button
+            type="button"
+            class="btn-close hh-modal-x"
+            data-bs-dismiss="modal"
+            aria-label="Close review form"
+          ></button>
+        </div>
+
+        <form id="writeReviewForm" class="hh-review-form" novalidate>
+          <div class="modal-body hh-modal-body">
+            <!-- Reviewer Name -->
+            <div class="hh-field-group">
+              <label for="reviewerName" class="form-label hh-field-label">Your name</label>
+              <input
+                type="text"
+                id="reviewerName"
+                name="reviewerName"
+                class="form-control hh-field-input"
+                placeholder="e.g. Ayesha K."
+                autocomplete="name"
+                aria-describedby="reviewerNameError"
+                aria-invalid="false"
+                required
+              >
+              <p id="reviewerNameError" class="hh-field-error" role="alert" aria-live="polite" hidden></p>
+            </div>
+
+            <!-- Destination Visited -->
+            <div class="hh-field-group">
+              <label for="reviewDestination" class="form-label hh-field-label">Destination visited</label>
+              <input
+                type="text"
+                id="reviewDestination"
+                name="reviewDestination"
+                class="form-control hh-field-input"
+                placeholder="e.g. Hunza Valley"
+                maxlength="40"
+                aria-describedby="reviewDestinationError"
+                aria-invalid="false"
+                required
+              >
+              <p id="reviewDestinationError" class="hh-field-error" role="alert" aria-live="polite" hidden></p>
+            </div>
+
+            <!-- Interactive & Keyboard-Accessible Star Rating Picker -->
+            <div class="hh-field-group">
+              <span id="ratingPickerLabel" class="form-label hh-field-label">Your rating</span>
+              <div
+                id="starPicker"
+                class="hh-star-picker"
+                role="radiogroup"
+                aria-labelledby="ratingPickerLabel"
+                aria-describedby="ratingPickerError"
+              >
+                <button type="button" class="hh-star-btn" role="radio" aria-checked="false" aria-label="1 star" data-value="1">&#9733;</button>
+                <button type="button" class="hh-star-btn" role="radio" aria-checked="false" aria-label="2 stars" data-value="2">&#9733;</button>
+                <button type="button" class="hh-star-btn" role="radio" aria-checked="false" aria-label="3 stars" data-value="3">&#9733;</button>
+                <button type="button" class="hh-star-btn" role="radio" aria-checked="false" aria-label="4 stars" data-value="4">&#9733;</button>
+                <button type="button" class="hh-star-btn" role="radio" aria-checked="false" aria-label="5 stars" data-value="5">&#9733;</button>
+                <span id="starPickerValueText" class="hh-star-value-text">Select a rating</span>
+              </div>
+              <p id="ratingPickerError" class="hh-field-error" role="alert" aria-live="polite" hidden></p>
+            </div>
+
+            <!-- Review Title -->
+            <div class="hh-field-group">
+              <label for="reviewTitle" class="form-label hh-field-label">
+                Review title <span class="hh-optional-tag">(optional)</span>
+              </label>
+              <input
+                type="text"
+                id="reviewTitle"
+                name="reviewTitle"
+                class="form-control hh-field-input"
+                placeholder="Summarise your experience"
+                maxlength="90"
+              >
+            </div>
+
+            <!-- Review Comment -->
+            <div class="hh-field-group mb-0">
+              <div class="hh-label-row">
+                <label for="reviewComment" class="form-label hh-field-label mb-0">Your review</label>
+                <span id="commentCharCount" class="hh-char-count">0 / 20 min</span>
+              </div>
+              <textarea
+                id="reviewComment"
+                name="reviewComment"
+                rows="4"
+                class="form-control hh-field-input hh-textarea-input"
+                placeholder="Share what stood out about the valleys, guides, or itinerary (at least 20 characters)..."
+                aria-describedby="reviewCommentError"
+                aria-invalid="false"
+                required
+              ></textarea>
+              <p id="reviewCommentError" class="hh-field-error" role="alert" aria-live="polite" hidden></p>
+            </div>
+          </div>
+
+          <div class="modal-footer hh-modal-footer">
+            <button type="button" class="btn hh-modal-cancel-btn" data-bs-dismiss="modal">
+              Cancel
+            </button>
+            <button type="submit" class="btn hh-modal-submit-btn">
+              Submit review
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shared Footer Placeholder (injected by layout.js) -->
+  <div id="site-footer"></div>
+
+  <!-- Bootstrap 5.3.3 Bundle JS (exact CDN link and integrity hash from header-footer-preview.html) -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/reviews-faq.js"></script>
+</body>
+</html>
