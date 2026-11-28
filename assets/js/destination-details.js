@@ -533,6 +533,8 @@
     }
 
     if (galleryLinkEl) {
+      galleryLinkEl.href =
+        "gallery.html?destination=" + encodeURIComponent(destination.shortName.toLowerCase());
       galleryLinkEl.textContent = "View " + destination.shortName + " Gallery \u2192";
     }
   }
