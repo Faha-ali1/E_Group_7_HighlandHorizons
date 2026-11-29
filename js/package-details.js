@@ -63,8 +63,14 @@
       meals: "Breakfast included",
       tourGuideAvailable: true,
       tourGuideLabel: "Tour guide available",
-      imageAlt: "Scenic mountain valley illustration representing Hunza Valley",
-      imageSrc: createDestinationThumbnail("Hunza Valley", "#88C9A1", "#E7F6EC", "#2E7D5B", "#1E563E", "#F4B183"),
+      imageAlt: "Majestic view of Hunza Valley terraced orchards, traditional stone settlements, and snow-capped Karakoram peaks",
+      imageSrc: "../images/packages/hunza-valley.jpg",
+      attribution: {
+        photographer: "",
+        sourceUrl: "",
+        license: "",
+        licenseUrl: ""
+      },
       itinerary: [
         {
           day: 1,
@@ -106,8 +112,14 @@
       meals: "All meals included",
       tourGuideAvailable: true,
       tourGuideLabel: "Tour guide available",
-      imageAlt: "Highland lake and peaks illustration representing Skardu Adventure",
-      imageSrc: createDestinationThumbnail("Skardu Adventure", "#7AB8B2", "#E4F3F1", "#28666E", "#1C4B52", "#F4B183"),
+      imageAlt: "Serene glacial lake and rocky mountain backdrop in Skardu, Gilgit-Baltistan",
+      imageSrc: "../images/packages/skardu.jpg",
+      attribution: {
+        photographer: "",
+        sourceUrl: "",
+        license: "",
+        licenseUrl: ""
+      },
       itinerary: [
         {
           day: 1,
@@ -159,8 +171,14 @@
       meals: "Breakfast & dinner included",
       tourGuideAvailable: true,
       tourGuideLabel: "Tour guide available",
-      imageAlt: "Alpine meadow and snow peak illustration representing Fairy Meadows Trek",
-      imageSrc: createDestinationThumbnail("Fairy Meadows", "#90D0A8", "#ECF8F0", "#357A57", "#23533A", "#FFD59E"),
+      imageAlt: "Lush green alpine grassland of Fairy Meadows with the massive north face of Nanga Parbat rising in the distance",
+      imageSrc: "../images/packages/fairy-meadows.jpg",
+      attribution: {
+        photographer: "",
+        sourceUrl: "",
+        license: "",
+        licenseUrl: ""
+      },
       itinerary: [
         {
           day: 1,
@@ -207,8 +225,14 @@
       meals: "Breakfast included",
       tourGuideAvailable: true,
       tourGuideLabel: "Tour guide available",
-      imageAlt: "Green valley hills illustration representing Swat Valley Escape",
-      imageSrc: createDestinationThumbnail("Swat Valley", "#A2DBB7", "#F2FBF5", "#3A8862", "#265E43", "#F4B183"),
+      imageAlt: "Verdant mountain valley and clear winding river of Swat, Khyber Pakhtunkhwa",
+      imageSrc: "../images/packages/swat.jpg",
+      attribution: {
+        photographer: "",
+        sourceUrl: "",
+        license: "",
+        licenseUrl: ""
+      },
       itinerary: [
         {
           day: 1,
@@ -240,8 +264,14 @@
       meals: "Breakfast & dinner included",
       tourGuideAvailable: true,
       tourGuideLabel: "Tour guide available",
-      imageAlt: "Mountain river and peaks illustration representing Naran Kaghan Tour",
-      imageSrc: createDestinationThumbnail("Naran Kaghan", "#7FC49B", "#E6F5EC", "#2A7253", "#1D4E39", "#F4B183"),
+      imageAlt: "Turquoise mountain lake surrounded by rugged jagged peaks in Kaghan Valley",
+      imageSrc: "../images/packages/naran-kaghan.jpg",
+      attribution: {
+        photographer: "",
+        sourceUrl: "",
+        license: "",
+        licenseUrl: ""
+      },
       itinerary: [
         {
           day: 1,
@@ -278,8 +308,14 @@
       meals: "Breakfast included",
       tourGuideAvailable: true,
       tourGuideLabel: "Tour guide available",
-      imageAlt: "Pine meadow plateau illustration representing Shogran Tour",
-      imageSrc: createDestinationThumbnail("Shogran Tour", "#9BD4B0", "#EEF9F2", "#317B59", "#21553D", "#F7C59F"),
+      imageAlt: "Rolling green plateau and dense pine forests of Shogran overlooking Makra Peak",
+      imageSrc: "../images/packages/shogran.jpg",
+      attribution: {
+        photographer: "",
+        sourceUrl: "",
+        license: "",
+        licenseUrl: ""
+      },
       itinerary: [
         {
           day: 1,
@@ -313,6 +349,7 @@
     destination: document.getElementById("pd-package-destination"),
     duration: document.getElementById("pd-package-duration"),
     heroImg: document.getElementById("pd-hero-image"),
+    imageAttribution: document.getElementById("pd-image-attribution"),
     description: document.getElementById("pd-package-description"),
     accommodation: document.getElementById("pd-package-accommodation"),
     meals: document.getElementById("pd-package-meals"),
@@ -412,6 +449,32 @@
     if (dom.heroImg) {
       dom.heroImg.src = pkg.imageSrc;
       dom.heroImg.alt = pkg.imageAlt || pkg.name;
+    }
+
+    // Render image attribution if photographer or source details are provided
+    if (dom.imageAttribution) {
+      if (pkg.attribution && (pkg.attribution.photographer || pkg.attribution.sourceUrl)) {
+        let attributionHtml = "Photo: ";
+        if (pkg.attribution.sourceUrl) {
+          attributionHtml += `<a href="${pkg.attribution.sourceUrl}" target="_blank" rel="noopener noreferrer">${pkg.attribution.photographer || "Source"}</a>`;
+        } else {
+          attributionHtml += `<span>${pkg.attribution.photographer}</span>`;
+        }
+
+        if (pkg.attribution.license) {
+          if (pkg.attribution.licenseUrl) {
+            attributionHtml += ` &middot; <a href="${pkg.attribution.licenseUrl}" target="_blank" rel="noopener noreferrer">${pkg.attribution.license}</a>`;
+          } else {
+            attributionHtml += ` &middot; <span>${pkg.attribution.license}</span>`;
+          }
+        }
+
+        dom.imageAttribution.innerHTML = attributionHtml;
+        dom.imageAttribution.hidden = false;
+      } else {
+        dom.imageAttribution.innerHTML = "";
+        dom.imageAttribution.hidden = true;
+      }
     }
 
     if (dom.ratePerPerson) {

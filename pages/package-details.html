@@ -6,6 +6,9 @@
   <meta name="description" content="Explore comprehensive package details, itinerary, pricing, accommodation, and reservation options for Highland Horizons tour packages in Northern Pakistan.">
   <title>Package Details — Highland Horizons</title>
 
+  <!-- Favicon referencing existing logo asset -->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+
   <!--
     Required shared CSS dependencies for all Highland Horizons pages:
     1. Bootstrap 5.3 CSS (must load before layout.css)
@@ -64,10 +67,11 @@
           <!-- Left Column: Visual, Description, Amenities, Day-by-Day Itinerary -->
           <div class="pd-main-column">
 
-            <!-- Hero Destination Visual -->
-            <div class="pd-visual-card">
+            <!-- Hero Destination Visual & Image Attribution -->
+            <figure class="pd-visual-card">
               <img id="pd-hero-image" class="pd-hero-img" src="" alt="Tour package destination preview" width="800" height="450">
-            </div>
+              <figcaption id="pd-image-attribution" class="pd-image-attribution" hidden></figcaption>
+            </figure>
 
             <!-- Overview & Description -->
             <section class="pd-section pd-card" aria-labelledby="pd-overview-heading">

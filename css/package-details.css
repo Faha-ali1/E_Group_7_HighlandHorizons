@@ -214,6 +214,8 @@
   background-color: var(--pd-surface);
   margin-bottom: 1.75rem;
   border: 1px solid var(--pd-border);
+  margin-left: 0;
+  margin-right: 0;
 }
 
 .pd-hero-img {
@@ -222,6 +224,26 @@
   max-height: 420px;
   object-fit: cover;
   display: block;
+}
+
+.pd-image-attribution {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+  color: var(--pd-text-muted);
+  background-color: var(--pd-cream-bg);
+  border-top: 1px solid var(--pd-border);
+  text-align: right;
+  font-style: normal;
+}
+
+.pd-image-attribution a {
+  color: var(--pd-forest-green);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.pd-image-attribution a:hover {
+  color: var(--pd-forest-dark);
 }
 
 .pd-card {
