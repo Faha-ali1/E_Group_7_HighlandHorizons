@@ -317,7 +317,7 @@ body {
   gap: 1rem;
 }
 
-.hh-contact-item {
+.hh-contact-detail-card {
   display: flex;
   align-items: center;
   gap: 1rem;

@@ -103,7 +103,7 @@
 
     contactDetails.forEach(function (item) {
       var listItem = document.createElement("li");
-      listItem.className = "hh-contact-item";
+      listItem.className = "hh-contact-detail-card";
 
       var iconWrap = document.createElement("span");
       iconWrap.className = "hh-contact-icon-wrap";
