@@ -318,21 +318,93 @@ main {
    RESPONSIVE ADJUSTMENTS
    ========================================================================== */
 
+@media (max-width: 767.98px) {
+  .hh-destinations-section {
+    padding: 2rem 0 3.25rem;
+  }
+
+  .hh-filter-bar {
+    margin-bottom: 1.75rem;
+  }
+}
+
 @media (max-width: 575.98px) {
   .hh-hero {
-    padding: 2.5rem 0.75rem 2.75rem;
+    padding: 2rem 0.75rem 2.25rem;
+  }
+
+  .hh-hero-subtitle {
+    font-size: 0.96rem;
+    margin-bottom: 1.35rem;
   }
 
   .hh-hero-search {
     flex-direction: column;
-    padding: 0.5rem;
+    padding: 0.45rem;
+    gap: 0.45rem;
+  }
+
+  .hh-hero-search-input {
+    min-height: 44px;
+    padding: 0.55rem 0.75rem;
   }
 
   .hh-hero-search-btn {
     width: 100%;
+    min-height: 44px;
+  }
+
+  .hh-destinations-section {
+    padding: 1.65rem 0 2.75rem;
+  }
+
+  .hh-filter-bar {
+    flex-wrap: nowrap;
+    justify-content: safe center;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.55rem;
+    padding: 0.15rem 0.15rem 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hh-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hh-filter-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0.5rem 1.05rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .hh-section-header {
+    margin-bottom: 1.2rem;
   }
 
   .hh-card-media {
-    height: 205px;
+    height: 210px;
+  }
+
+  .hh-card-body {
+    padding: 1.15rem 1.15rem 1.25rem;
+  }
+
+  .hh-card-title {
+    font-size: 1.2rem;
+  }
+
+  .hh-card-desc {
+    font-size: 0.92rem;
+    margin-bottom: 1rem;
+  }
+
+  .hh-explore-btn {
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
   }
 }

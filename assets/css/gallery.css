@@ -305,17 +305,71 @@ main {
    5. RESPONSIVE ADJUSTMENTS
    ========================================================================== */
 
+@media (max-width: 767.98px) {
+  .hh-gallery-section {
+    padding: 2rem 0 3.25rem;
+  }
+
+  .hh-filter-bar {
+    margin-bottom: 1.75rem;
+  }
+}
+
 @media (max-width: 575.98px) {
   .hh-gallery-hero {
-    padding: 2.25rem 0.75rem 2.4rem;
+    padding: 2rem 0.75rem 2.15rem;
+  }
+
+  .hh-gallery-hero-subtitle {
+    font-size: 0.96rem;
   }
 
   .hh-gallery-section {
-    padding: 1.85rem 0 3rem;
+    padding: 1.65rem 0 2.75rem;
+  }
+
+  .hh-filter-bar {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0.55rem;
+    padding: 0.15rem 0.15rem 0.45rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .hh-filter-bar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .hh-filter-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    padding: 0.5rem 1.15rem;
+    font-size: 0.88rem;
+    white-space: nowrap;
+  }
+
+  .hh-section-header {
+    margin-bottom: 1.2rem;
+  }
+
+  .hh-gallery-count {
+    font-size: 0.86rem;
+  }
+
+  .hh-gallery-caption {
+    padding: 0.9rem 1.05rem 1rem;
   }
 
   .hh-lightbox {
     padding: 0.75rem;
+  }
+
+  .hh-lightbox-close {
+    width: 44px;
+    height: 44px;
   }
 
   .hh-lightbox-caption {

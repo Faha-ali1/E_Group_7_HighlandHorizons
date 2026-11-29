@@ -71,6 +71,7 @@
           name: "Attabad Lake",
           image: "../assets/images/hunza-attabad.jpg",
           imageAlt: "Bright turquoise water of Attabad Lake surrounded by steep rocky mountains in Hunza",
+          imagePosition: "center 78%",
           description:
             "Famous for its vivid turquoise water surrounded by dramatic rocky cliffs, offering quiet boat rides and unforgettable mountain reflections."
         },
@@ -87,6 +88,20 @@
           imageAlt: "Hillside town of Karimabad overlooking green orchards and snow-covered mountain peaks",
           description:
             "The lively cultural heart of Hunza, home to historic Baltit Fort, cozy craft bazaars, and panoramic viewpoints overlooking Rakaposhi."
+        },
+        {
+          name: "Khunjerab Pass",
+          image: "../assets/images/hunza-khunjrab pass.jpg",
+          imageAlt: "Khunjerab Pass border gateway framed by snow-dusted peaks in Upper Hunza",
+          description:
+            "The highest paved international border crossing in the world, set amid dramatic alpine plateaus and snow-capped Karakoram peaks."
+        },
+        {
+          name: "Ganish Khun Village",
+          image: "../assets/images/hunza-ganish khun village.jpg",
+          imageAlt: "Historic carved wooden houses and stone foundations in Ganish Khun Village beneath snowy Hunza peaks",
+          description:
+            "One of Hunza's oldest historic settlements, celebrated for centuries-old carved timber structures, stone pathways, and quiet valley views."
         }
       ],
       thingsToDo: [
@@ -147,6 +162,20 @@
           imageAlt: "Green valley orchards, river plains, and towering mountains in Shigar Valley",
           description:
             "A fertile valley along the Shigar River known for lush apricot orchards, historic Shigar Fort, and scenic routes toward the Karakoram."
+        },
+        {
+          name: "Buddha Fort",
+          image: "../assets/images/skardu-buddha fort.jpg",
+          imageAlt: "Ancient carved Buddha rock relief surrounded by golden autumn trees and rocky hills near Skardu",
+          description:
+            "A remarkable ancient stone-carved heritage site nestled among golden poplar trees and quiet rocky hills on the edge of Skardu."
+        },
+        {
+          name: "Kharpocho Fort",
+          image: "../assets/images/skardu-kharphocho fort.jpg",
+          imageAlt: "Historic stone walls of Kharpocho Fort overlooking the Indus River and Skardu valley",
+          description:
+            "A historic hillside fortress rising above Skardu town, offering sweeping views across the Indus River and surrounding mountain ranges."
         }
       ],
       thingsToDo: [
@@ -203,7 +232,7 @@
         {
           name: "Malam Jabba",
           image: "../assets/images/sawat-malam-jabba.jpg",
-          imageAlt: "Green mountain slopes and misty pine ridges at Malam Jabba in Swat Valley",
+          imageAlt: "Snow-dusted mountain slopes and pine ridges at Malam Jabba in Swat Valley",
           description:
             "A famous hill station in the Hindu Kush range offering sweeping valley viewpoints, crisp mountain air, and scenic ridge walks."
         },
@@ -213,6 +242,21 @@
           imageAlt: "Glacial Mahodand Lake surrounded by green meadows and snow-dusted peaks in Usho Valley",
           description:
             "A crystal-clear glacial lake tucked in the Usho Valley, surrounded by grassy meadows, wildflowers, and pine-covered peaks."
+        },
+        {
+          name: "Jarogo Waterfall",
+          image: "../assets/images/sawat-jarogo waterfall.jpg",
+          imageAlt: "Tall cascade of Jarogo Waterfall tumbling down steep mossy cliffs surrounded by pine trees in Swat",
+          imagePosition: "center 55%",
+          description:
+            "A dramatic mountain waterfall plunging down mossy rock cliffs into a cool green gorge, reached along a scenic trail in Swat."
+        },
+        {
+          name: "Matiltan Village",
+          image: "../assets/images/sawat-matiltan village.jpg",
+          imageAlt: "Green trees and mountain homes in Matiltan Village beneath snow-capped peaks in Swat",
+          description:
+            "A peaceful alpine village beyond Kalam surrounded by dense pine woods, lush pastures, and towering snow-capped peaks."
         }
       ],
       thingsToDo: [
@@ -263,6 +307,7 @@
           name: "Lake Saif-ul-Malook",
           image: "../assets/images/naran-saif ul malook.jpg",
           imageAlt: "Emerald waters of Lake Saif-ul-Malook reflecting snowy mountain peaks in Naran",
+          imagePosition: "center 65%",
           description:
             "One of Pakistan's most iconic alpine lakes, famed for its emerald glacial water and dramatic backdrop of Malika Parbat."
         },
@@ -270,6 +315,7 @@
           name: "Lulusar Lake",
           image: "../assets/images/naran-lulusar.jpg",
           imageAlt: "Long blue mountain lake winding between green and rocky hills at Lulusar Lake",
+          imagePosition: "center 58%",
           description:
             "A tranquil high-altitude lake along the Kaghan route whose deep blue waters mirror the surrounding summer peaks."
         },
@@ -277,8 +323,24 @@
           name: "Babusar Pass",
           image: "../assets/images/naran-babusar.jpg",
           imageAlt: "Winding mountain road climbing toward the high ridges of Babusar Pass",
+          imagePosition: "center 68%",
           description:
             "A breathtaking mountain pass at over 4,100 meters connecting Kaghan Valley to Chilas, offering wide views across misty ridges."
+        },
+        {
+          name: "Lalazar",
+          image: "../assets/images/naran-lalazar.jpg",
+          imageAlt: "Green high-altitude meadows of Lalazar plateau overlooking mountain valleys in Naran",
+          description:
+            "A breezy high-altitude meadow plateau above Naran known for wildflowers, tall pines, and panoramic views across the valley."
+        },
+        {
+          name: "Kunhar River",
+          image: "../assets/images/naran-kunhar river.jpg",
+          imageAlt: "Turquoise Kunhar River winding past grassy valley slopes with rafts gliding on clear water",
+          imagePosition: "center 65%",
+          description:
+            "A lively glacier-fed river flowing right alongside Naran, famous for crisp mountain air, riverside walks, and scenic rafting."
         }
       ],
       thingsToDo: [
@@ -325,7 +387,7 @@
       };
     }
 
-    var normalizedKey = rawParam.trim().toLowerCase();
+    var normalizedKey = rawParam.trim().toLowerCase().replace(/[\s_]+/g, "-");
     var resolvedId = DESTINATION_ALIASES[normalizedKey];
 
     if (resolvedId && DESTINATIONS[resolvedId]) {
@@ -380,6 +442,9 @@
     img.className = "hh-place-img";
     img.src = place.image;
     img.alt = place.imageAlt;
+    if (place.imagePosition) {
+      img.style.objectPosition = place.imagePosition;
+    }
     img.addEventListener("error", function () {
       media.innerHTML = "";
       media.appendChild(createPlaceFallback(place));
@@ -510,6 +575,7 @@
 
     if (placesGridEl) {
       placesGridEl.innerHTML = "";
+      placesGridEl.className = "row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 justify-content-center";
       destination.places.forEach(function (place) {
         placesGridEl.appendChild(createPlaceCard(place));
       });

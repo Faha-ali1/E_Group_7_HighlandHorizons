@@ -20,6 +20,7 @@
       place: "Attabad Lake",
       destination: "Hunza",
       image: "../assets/images/hunza-attabad.jpg",
+      imagePosition: "center 78%",
       alt: "Bright turquoise water of Attabad Lake surrounded by steep rocky mountains in Hunza"
     },
     {
@@ -33,6 +34,18 @@
       destination: "Hunza",
       image: "../assets/images/hunza-karimabad.jpg",
       alt: "Hillside town of Karimabad overlooking green orchards and snow-covered mountain peaks"
+    },
+    {
+      place: "Khunjerab Pass",
+      destination: "Hunza",
+      image: "../assets/images/hunza-khunjrab pass.jpg",
+      alt: "Khunjerab Pass border gateway framed by snow-dusted peaks in Upper Hunza"
+    },
+    {
+      place: "Ganish Khun Village",
+      destination: "Hunza",
+      image: "../assets/images/hunza-ganish khun village.jpg",
+      alt: "Historic carved wooden houses and stone foundations in Ganish Khun Village beneath snowy Hunza peaks"
     },
 
     // SKARDU
@@ -60,6 +73,18 @@
       image: "../assets/images/skardu-shigar.jpg",
       alt: "Green valley orchards, river plains, and towering mountains in Shigar Valley"
     },
+    {
+      place: "Buddha Fort",
+      destination: "Skardu",
+      image: "../assets/images/skardu-buddha fort.jpg",
+      alt: "Ancient carved Buddha rock relief surrounded by golden autumn trees and rocky hills near Skardu"
+    },
+    {
+      place: "Kharpocho Fort",
+      destination: "Skardu",
+      image: "../assets/images/skardu-kharphocho fort.jpg",
+      alt: "Historic stone walls of Kharpocho Fort overlooking the Indus River and Skardu valley"
+    },
 
     // SWAT
     {
@@ -78,13 +103,26 @@
       place: "Malam Jabba",
       destination: "Swat",
       image: "../assets/images/sawat-malam-jabba.jpg",
-      alt: "Green mountain slopes and misty pine ridges at Malam Jabba in Swat Valley"
+      alt: "Snow-dusted mountain slopes and pine ridges at Malam Jabba in Swat Valley"
     },
     {
       place: "Mahodand Lake",
       destination: "Swat",
       image: "../assets/images/sawat-mahodand.jpg",
       alt: "Glacial Mahodand Lake surrounded by green meadows and snow-dusted peaks in Usho Valley"
+    },
+    {
+      place: "Jarogo Waterfall",
+      destination: "Swat",
+      image: "../assets/images/sawat-jarogo waterfall.jpg",
+      imagePosition: "center 55%",
+      alt: "Tall cascade of Jarogo Waterfall tumbling down steep mossy cliffs surrounded by pine trees in Swat"
+    },
+    {
+      place: "Matiltan Village",
+      destination: "Swat",
+      image: "../assets/images/sawat-matiltan village.jpg",
+      alt: "Green trees and mountain homes in Matiltan Village beneath snow-capped peaks in Swat"
     },
 
     // NARAN
@@ -98,19 +136,35 @@
       place: "Lake Saif-ul-Malook",
       destination: "Naran",
       image: "../assets/images/naran-saif ul malook.jpg",
+      imagePosition: "center 65%",
       alt: "Emerald waters of Lake Saif-ul-Malook reflecting snowy mountain peaks in Naran"
     },
     {
       place: "Lulusar Lake",
       destination: "Naran",
       image: "../assets/images/naran-lulusar.jpg",
+      imagePosition: "center 58%",
       alt: "Long blue mountain lake winding between green and rocky hills at Lulusar Lake"
     },
     {
       place: "Babusar Pass",
       destination: "Naran",
       image: "../assets/images/naran-babusar.jpg",
+      imagePosition: "center 68%",
       alt: "Winding mountain road climbing toward the high ridges of Babusar Pass"
+    },
+    {
+      place: "Lalazar",
+      destination: "Naran",
+      image: "../assets/images/naran-lalazar.jpg",
+      alt: "Green high-altitude meadows of Lalazar plateau overlooking mountain valleys in Naran"
+    },
+    {
+      place: "Kunhar River",
+      destination: "Naran",
+      image: "../assets/images/naran-kunhar river.jpg",
+      imagePosition: "center 65%",
+      alt: "Turquoise Kunhar River winding past grassy valley slopes with rafts gliding on clear water"
     }
   ];
 
@@ -146,8 +200,23 @@
   function getInitialFilter() {
     var params = new URLSearchParams(window.location.search);
     var requested = params.get("filter") || params.get("destination") || "";
-    var key = requested.trim().toLowerCase();
+    var key = requested.trim().toLowerCase().replace(/[\s_]+/g, "-");
     return VALID_FILTERS[key] || "All";
+  }
+
+  function syncFilterQueryParam(selectedFilter) {
+    try {
+      var url = new URL(window.location.href);
+      url.searchParams.delete("filter");
+      if (selectedFilter && selectedFilter !== "All") {
+        url.searchParams.set("destination", selectedFilter.toLowerCase());
+      } else {
+        url.searchParams.delete("destination");
+      }
+      window.history.replaceState(null, "", url.toString());
+    } catch (e) {
+      // Ignore under restricted origins
+    }
   }
 
   /**
@@ -239,6 +308,9 @@
     img.src = photo.image;
     img.alt = photo.alt;
     img.loading = "lazy";
+    if (photo.imagePosition) {
+      img.style.objectPosition = photo.imagePosition;
+    }
     img.addEventListener("error", function () {
       media.innerHTML = "";
       media.appendChild(createImageFallback(photo));
@@ -314,6 +386,7 @@
       button.addEventListener("click", function () {
         activeFilter = button.getAttribute("data-filter") || "All";
         setActiveFilterButton(activeFilter);
+        syncFilterQueryParam(activeFilter);
         renderGallery();
       });
     });
