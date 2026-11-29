@@ -3,6 +3,12 @@
    Depends on Bootstrap 5.3 + assets/css/layout.css color & typography tokens
    ========================================================================== */
 
+html,
+body.hh-booking-page {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
 body.hh-booking-page {
   min-height: 100vh;
   display: flex;
@@ -10,6 +16,11 @@ body.hh-booking-page {
   background-color: var(--hh-cream);
   font-family: var(--hh-font-serif);
   color: var(--hh-olive-green);
+}
+
+main.hh-booking-main img {
+  max-width: 100%;
+  height: auto;
 }
 
 main.hh-booking-main {
@@ -609,7 +620,7 @@ main.hh-booking-main {
   opacity: 0.85;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 769px) {
   main.hh-booking-main {
     padding: 3rem 0 4.5rem;
   }
@@ -620,5 +631,181 @@ main.hh-booking-main {
 
   .hh-form-card {
     padding: 2rem 2.1rem;
+  }
+}
+
+/* ==========================================================================
+   Mobile & Small Tablet Responsive Rules (max-width: 768px)
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  html,
+  body.hh-booking-page {
+    overflow-x: hidden;
+  }
+
+  main.hh-booking-main {
+    padding: 1.5rem 0 2.75rem;
+  }
+
+  .hh-booking-container,
+  .hh-booking-container .row > [class*="col-"],
+  .hh-package-card,
+  .hh-form-card,
+  .hh-pkg-option-card {
+    min-width: 0;
+  }
+
+  /* Single-column stacking for selection cards, sidebar, and form rows */
+  .hh-package-selector .row > [class*="col-"],
+  .hh-booking-main .row > [class*="col-"] {
+    flex: 0 0 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+
+  /* Stepper scales down text and padding gracefully */
+  .hh-booking-steps {
+    gap: 0.45rem 0.55rem;
+    margin-bottom: 1.15rem;
+    font-size: 0.76rem;
+  }
+
+  .hh-step-pill {
+    padding: 0.3rem 0.65rem;
+    gap: 0.4rem;
+    max-width: 100%;
+  }
+
+  .hh-step-num {
+    width: 1.15rem;
+    height: 1.15rem;
+    font-size: 0.68rem;
+  }
+
+  .hh-booking-hero {
+    margin-bottom: 1.35rem;
+    padding-bottom: 1rem;
+  }
+
+  .hh-booking-title {
+    font-size: clamp(1.55rem, 6vw, 1.95rem);
+  }
+
+  .hh-booking-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .hh-selector-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+  }
+
+  /* Selection cards full width with ample touch padding */
+  .hh-pkg-option-card {
+    width: 100%;
+    padding: 0.85rem;
+    gap: 0.65rem;
+    min-height: 48px;
+  }
+
+  .hh-pkg-option-name {
+    font-size: 1rem;
+  }
+
+  .hh-pkg-option-meta {
+    font-size: 0.82rem;
+  }
+
+  /* Responsive image scaling */
+  .hh-pkg-thumb {
+    height: auto;
+    aspect-ratio: auto;
+  }
+
+  .hh-pkg-thumb-img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .hh-package-visual {
+    aspect-ratio: auto;
+  }
+
+  .hh-package-artwork {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hh-package-photo {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+  }
+
+  .hh-package-body {
+    padding: 1.25rem 1.15rem 1.35rem;
+  }
+
+  .hh-package-price-box {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hh-form-card {
+    padding: 1.35rem 1.15rem;
+  }
+
+  /* Full-width form inputs and CTA button with ample touch padding */
+  .hh-input,
+  .hh-select,
+  .hh-textarea {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.78rem 0.95rem;
+    font-size: 1rem;
+  }
+
+  .hh-select {
+    padding-right: 2.35rem;
+  }
+
+  .hh-textarea {
+    min-height: 120px;
+  }
+
+  .hh-cta-btn {
+    width: 100%;
+    min-height: 50px;
+    padding: 1rem 1.25rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .hh-booking-steps {
+    gap: 0.35rem 0.4rem;
+    font-size: 0.72rem;
+  }
+
+  .hh-step-pill {
+    padding: 0.25rem 0.52rem;
+    gap: 0.32rem;
+  }
+
+  .hh-package-badges {
+    top: 0.65rem;
+    left: 0.65rem;
+    right: 0.65rem;
   }
 }
