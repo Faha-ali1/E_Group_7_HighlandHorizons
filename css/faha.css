@@ -448,6 +448,45 @@ body {
   min-height: 130px;
 }
 
+/* Live character counter under the message box */
+.hh-contact-counter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  margin-top: 0.45rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.hh-contact-counter--normal {
+  color: var(--hh-forest-green);
+  background-color: var(--hh-cream);
+  border: 1px solid rgba(27, 94, 59, 0.25);
+}
+
+.hh-contact-counter--amber {
+  color: #8c4614;
+  background-color: rgba(217, 179, 130, 0.32);
+  border: 1px solid var(--hh-earthy-orange);
+}
+
+.hh-contact-counter--red {
+  color: #9e1c1c;
+  background-color: rgba(185, 28, 28, 0.1);
+  border: 1px solid #b91c1c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-contact-counter {
+    transition: none;
+  }
+}
+
 .hh-contact-submit-btn,
 .hh-contact-home-btn {
   background-color: var(--hh-earthy-orange);

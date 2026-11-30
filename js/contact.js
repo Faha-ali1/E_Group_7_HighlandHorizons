@@ -8,6 +8,8 @@
   var DRAFT_STORAGE_KEY = "hhContactDraft";
   var MESSAGES_STORAGE_KEY = "hhContactMessages";
   var EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  var MAX_MESSAGE_LENGTH = 500;
+  var AMBER_WARNING_LIMIT = 50;
 
   // Contact details data rendered into the left column
   var contactDetails = [
@@ -163,6 +165,9 @@
     var nameError = document.getElementById("hhContactNameError");
     var emailError = document.getElementById("hhContactEmailError");
     var messageError = document.getElementById("hhContactMessageError");
+    var messageCounterEl = document.getElementById("hhContactMessageCounter");
+    var counterCountEl = document.getElementById("hhContactCounterCount");
+    var counterRemainingEl = document.getElementById("hhContactCounterRemaining");
     var sendingEl = document.getElementById("hhContactSending");
     var successEl = document.getElementById("hhContactSuccess");
 
@@ -196,13 +201,57 @@
         input: messageInput,
         errorEl: messageError,
         validate: function (value) {
-          if (value.trim().length < 10) {
+          // Treat a spaces-only message as empty and show the required error
+          var trimmed = value.trim();
+          if (!trimmed || trimmed.length < 10) {
             return "Please enter a message of at least 10 characters.";
           }
           return "";
         }
       }
     ];
+
+    // Trim pasted or restored text if it exceeds the 500-character limit
+    function enforceMessageLimit() {
+      if (messageInput.value.length > MAX_MESSAGE_LENGTH) {
+        messageInput.value = messageInput.value.slice(0, MAX_MESSAGE_LENGTH);
+      }
+    }
+
+    // Choose normal (green), amber (<= 50 left), or red (0 left) state class
+    function getCounterStateClass(remaining) {
+      if (remaining <= 0) {
+        return "hh-contact-counter--red";
+      }
+      if (remaining <= AMBER_WARNING_LIMIT) {
+        return "hh-contact-counter--amber";
+      }
+      return "hh-contact-counter--normal";
+    }
+
+    // Recalculate and display character count, remaining characters, and colour state
+    function updateMessageCounter() {
+      enforceMessageLimit();
+
+      var currentLength = messageInput.value.length;
+      var remaining = MAX_MESSAGE_LENGTH - currentLength;
+      var remainingUnit = remaining === 1 ? "character" : "characters";
+
+      if (counterCountEl) {
+        counterCountEl.textContent = currentLength + " / " + MAX_MESSAGE_LENGTH + " characters";
+      }
+      if (counterRemainingEl) {
+        counterRemainingEl.textContent = remaining + " " + remainingUnit + " left";
+      }
+      if (messageCounterEl) {
+        messageCounterEl.classList.remove(
+          "hh-contact-counter--normal",
+          "hh-contact-counter--amber",
+          "hh-contact-counter--red"
+        );
+        messageCounterEl.classList.add(getCounterStateClass(remaining));
+      }
+    }
 
     // Show or clear the error message for one field
     function validateField(field) {
@@ -283,18 +332,26 @@
       }
     }
 
-    // Live validation on blur, and clear errors as soon as the user fixes input
+    // Live validation on blur, and update counter/draft on every keystroke
     fields.forEach(function (field) {
       field.input.addEventListener("blur", function () {
         validateField(field);
       });
 
       field.input.addEventListener("input", function () {
+        if (field.input === messageInput) {
+          updateMessageCounter();
+        }
         saveDraft();
         if (field.input.classList.contains("hh-contact-input-invalid")) {
           validateField(field);
         }
       });
+    });
+
+    // Keep the counter in sync if the form is reset
+    formEl.addEventListener("reset", function () {
+      setTimeout(updateMessageCounter, 0);
     });
 
     // Validate all fields on submit, then simulate 1.5s sending before success
@@ -320,6 +377,7 @@
         saveSentMessage();
         clearDraft();
         formEl.reset();
+        updateMessageCounter();
         setFormState("success");
 
         if (successEl) {
@@ -329,6 +387,7 @@
     });
 
     restoreDraft();
+    updateMessageCounter();
   }
 
   document.addEventListener("DOMContentLoaded", function () {
