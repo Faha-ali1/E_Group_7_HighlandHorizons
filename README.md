@@ -5,7 +5,7 @@
 
 ## Links
 
-- **Live website:** https://faha-ali1.github.io/E_Group_7_HighlandHorizons/
+- **Live website:** https://e-group-7-highland-horizons.vercel.app/
 - **Google Form:** https://forms.gle/yZ8sHVC3ZXtsA7w79
 - **Repository:** https://github.com/Faha-ali1/E_Group_7_HighlandHorizons
 
@@ -51,9 +51,12 @@
 | Live photo count update | Logic & Calculation | Gallery | Qandeel Zainab (26I-3279) |
 | Responsive photo grid | Responsive & Accessible | Gallery | Qandeel Zainab (26I-3279) |
 | Lightbox photo preview | Interaction | Gallery | Qandeel Zainab (26I-3279) |
-| [feature] | [category] | Tour Packages | Asher Maqsood (26I-3246) |
-| [feature] | [category] | Package Details | Asher Maqsood (26I-3246) |
-| [feature] | [category] | Compare Packages | Asher Maqsood (26I-3246) |
+| Tour package cards rendered from a JavaScript dataset with search and filters | Data & Display | Tour Packages | Asher Maqsood (26I-3246) |
+| Search and filter selections saved in localStorage and restored on reload | State & Memory | Tour Packages | Asher Maqsood (26I-3246) |
+| Package details and day-by-day itinerary loaded from the URL, with a Not Found state for invalid IDs | Data & Display | Package Details | Asher Maqsood (26I-3246) |
+| Package selection with validation and error / warning / success messages | Forms & Input | Compare Packages | Asher Maqsood (26I-3246) |
+| Side-by-side comparison table of price, duration, hotel, meals and guide | Logic & Calculation | Compare Packages | Asher Maqsood (26I-3246) |
+| Responsive comparison layout across desktop and mobile | Responsive & Accessible | Compare Packages | Asher Maqsood (26I-3246) |
 
 ## Contribution Table
 
