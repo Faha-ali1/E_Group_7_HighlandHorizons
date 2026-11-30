@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking Confirmation — Highland Horizons</title>
+
+  <!--
+    Required shared CSS dependencies for all Highland Horizons pages:
+    1. Bootstrap 5.3 CSS (must load before layout.css)
+    2. ../assets/css/layout.css (automatically imports Libre Baskerville 400 & 700 and defines shared tokens)
+  -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/confirmation.css">
+</head>
+<body class="hh-confirmation-page" data-hh-active-page="booking-confirmation">
+  <!-- Shared Header Placeholder -->
+  <div id="site-header"></div>
+
+  <!-- Main Confirmation Content -->
+  <main class="hh-confirmation-main">
+    <div class="container hh-confirmation-container px-3 px-md-4">
+      <!-- Print-only Receipt Masthead -->
+      <div class="hh-print-receipt-header">
+        <div class="hh-print-brand">HIGHLAND HORIZONS</div>
+        <div class="hh-print-tagline">Official Expedition Booking Receipt &middot; Northern Pakistan</div>
+      </div>
+
+      <!-- Header Stepper (Step 3 of 3 Active) -->
+      <nav class="hh-booking-steps" aria-label="Booking progress">
+        <a href="booking.html" class="hh-step-pill is-completed">
+          <span class="hh-step-num" aria-hidden="true">
+            <svg class="hh-step-check" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Traveller Details</span>
+        </a>
+        <a href="price-calculator.html" class="hh-step-pill is-completed">
+          <span class="hh-step-num" aria-hidden="true">
+            <svg class="hh-step-check" viewBox="0 0 24 24" fill="none">
+              <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </span>
+          <span>Price Calculator</span>
+        </a>
+        <span class="hh-step-pill is-active" aria-current="step">
+          <span class="hh-step-num">3</span>
+          <span>Confirmation</span>
+        </span>
+      </nav>
+
+      <!-- Success Hero Section -->
+      <section class="hh-confirm-hero" aria-labelledby="confirmationHeading">
+        <div class="hh-confirm-hero-top">
+          <div class="hh-confirm-check-badge" aria-hidden="true">
+            <svg class="hh-confirm-check-icon" viewBox="0 0 24 24" fill="none">
+              <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="hh-confirm-hero-copy">
+            <span class="hh-confirm-eyebrow">Step 3 of 3 &middot; Booking Confirmed</span>
+            <h1 class="hh-confirm-title" id="confirmationHeading">Your Expedition Is Confirmed!</h1>
+            <p class="hh-confirm-subtitle">
+              Thank you for reserving with Highland Horizons. Your itinerary summary, itemized pricing,
+              and contact details are ready below.
+            </p>
+          </div>
+        </div>
+
+        <div class="hh-ref-banner" role="status" aria-live="polite">
+          <div class="hh-ref-block">
+            <span class="hh-ref-label">Booking Reference ID</span>
+            <span class="hh-ref-code" id="bookingReferenceId">#HH-2026-8942</span>
+          </div>
+          <div class="hh-ref-meta">
+            <span class="hh-status-pill">Confirmed</span>
+            <span class="hh-ref-date" id="bookingIssueDate">Issued Nov 29, 2026</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Responsive Layout -->
+      <div class="row g-4 align-items-start">
+        <!-- Left Column: Selected Package & Trip Summary Card -->
+        <div class="col-12 col-lg-5">
+          <aside class="hh-summary-card" aria-label="Expedition package summary">
+            <div class="hh-summary-visual">
+              <img
+                id="confirmPackageImage"
+                class="hh-summary-photo"
+                src="../assets/images/hunzaM.jpg"
+                alt="Hunza Valley mountains and terraced orchards"
+              >
+              <span class="hh-summary-fallback" id="confirmPackageFallback" aria-hidden="true">Hunza</span>
+              <div class="hh-summary-badges">
+                <span class="hh-badge-featured" id="confirmPackageBadge">Signature Expedition</span>
+                <span class="hh-badge-duration" id="confirmDurationBadge">5 Days</span>
+              </div>
+            </div>
+
+            <div class="hh-summary-body">
+              <span class="hh-summary-location" id="confirmPackageLocation">Gilgit-Baltistan &middot; Northern Pakistan</span>
+              <h2 class="hh-summary-package-name" id="confirmPackageName">Hunza</h2>
+
+              <dl class="hh-summary-list mb-0">
+                <div class="hh-summary-row">
+                  <dt>Package &amp; Duration</dt>
+                  <dd id="confirmPackageDuration">Hunza &mdash; 5 Days (5 Days / 4 Nights)</dd>
+                </div>
+                <div class="hh-summary-row">
+                  <dt>Travel Date</dt>
+                  <dd id="confirmTravelDate">To be confirmed</dd>
+                </div>
+                <div class="hh-summary-row">
+                  <dt>Number of Guests</dt>
+                  <dd id="confirmGuestCount">2 Guests</dd>
+                </div>
+                <div class="hh-summary-row">
+                  <dt>Base Rate</dt>
+                  <dd id="confirmRatePerPerson">PKR 67,500 / guest</dd>
+                </div>
+              </dl>
+
+              <p class="hh-summary-note">
+                Our mountain concierge team will reach out 72 hours prior to departure with final
+                pickup timings, driver contact details, and packing reminders.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Right Column: Price Breakdown, Contact Overview & Actions -->
+        <div class="col-12 col-lg-7">
+          <!-- Final Price Breakdown Card -->
+          <section class="hh-breakdown-card" aria-labelledby="priceBreakdownHeading">
+            <div class="hh-card-header">
+              <h2 class="hh-section-heading" id="priceBreakdownHeading">Final Price Breakdown</h2>
+              <span class="hh-currency-badge">PKR &middot; 5% Tax Included</span>
+            </div>
+
+            <div class="hh-breakdown-lines">
+              <div class="hh-breakdown-row">
+                <div>
+                  <span class="hh-breakdown-label">Base Total</span>
+                  <span class="hh-breakdown-sub" id="confirmBaseSub">PKR 67,500 &times; 2 guests</span>
+                </div>
+                <span class="hh-breakdown-value" id="confirmBaseTotal">PKR 135,000</span>
+              </div>
+
+              <div class="hh-breakdown-row">
+                <div>
+                  <span class="hh-breakdown-label">Optional Add-Ons</span>
+                  <ul class="hh-breakdown-addon-items list-unstyled mb-0" id="confirmAddonsList">
+                    <li>No add-ons selected</li>
+                  </ul>
+                </div>
+                <span class="hh-breakdown-value" id="confirmAddonsTotal">PKR 0</span>
+              </div>
+
+              <div class="hh-breakdown-row">
+                <div>
+                  <span class="hh-breakdown-label">Taxes &amp; Service Levy (5% Tax)</span>
+                  <span class="hh-breakdown-sub" id="confirmTaxSub">5% applied to Base + Add-ons subtotal</span>
+                </div>
+                <span class="hh-breakdown-value" id="confirmTaxAmount">PKR 6,750</span>
+              </div>
+
+              <hr class="hh-breakdown-divider">
+
+              <div class="hh-breakdown-total-row">
+                <div>
+                  <span class="hh-breakdown-total-label">Grand Total</span>
+                  <span class="hh-breakdown-total-sub">Total confirmed expedition estimate</span>
+                </div>
+                <span class="hh-breakdown-total-value" id="confirmGrandTotal">PKR 141,750</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Contact Information Overview Card -->
+          <section class="hh-contact-card" aria-labelledby="contactOverviewHeading">
+            <h2 class="hh-section-heading" id="contactOverviewHeading">Contact Information Overview</h2>
+            <p class="hh-section-intro">
+              Please verify the lead traveller details recorded for this reservation.
+            </p>
+
+            <dl class="hh-contact-grid mb-0">
+              <div class="hh-contact-field">
+                <dt>Full Name</dt>
+                <dd id="confirmFullName">Ayesha Khan</dd>
+              </div>
+
+              <div class="hh-contact-field">
+                <dt>Email Address</dt>
+                <dd id="confirmEmail">ayesha.khan@example.com</dd>
+              </div>
+
+              <div class="hh-contact-field">
+                <dt>Phone Number</dt>
+                <dd id="confirmPhone">+92 300 1234567</dd>
+              </div>
+
+              <div class="hh-contact-field">
+                <dt>Booking Reference</dt>
+                <dd id="confirmRefCopy">#HH-2026-8942</dd>
+              </div>
+
+              <div class="hh-contact-field hh-contact-field-wide">
+                <dt>Special Requests</dt>
+                <dd id="confirmSpecialRequests">None specified</dd>
+              </div>
+            </dl>
+          </section>
+
+          <!-- Action Buttons -->
+          <div class="hh-confirm-actions">
+            <a href="../index.html" class="btn hh-secondary-btn" id="returnHomeBtn">
+              <svg class="hh-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M3 10.5L12 3L21 10.5V20C21 20.55 20.55 21 20 21H15V15H9V21H4C3.45 21 3 20.55 3 20V10.5Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>Return to Home</span>
+            </a>
+
+            <button type="button" class="btn hh-cta-btn" id="printReceiptBtn">
+              <svg class="hh-btn-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M6 9V3H18V9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M6 18H4C2.9 18 2 17.1 2 16V11C2 9.9 2.9 9 4 9H20C21.1 9 22 9.9 22 11V16C22 17.1 21.1 18 20 18H18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+                <rect x="6" y="14" width="12" height="7" rx="1" stroke="currentColor" stroke-width="1.8" />
+              </svg>
+              <span>Print / Save PDF Receipt</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="site-footer"></div>
+
+  <!--
+    Required shared JavaScript dependencies for all Highland Horizons pages:
+    1. Bootstrap 5.3 Bundle JS (includes Popper for dropdowns and mobile collapse)
+    2. ../assets/js/layout.js (loads components/header.html and components/footer.html via fetch())
+  -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/confirmation.js"></script>
+</body>
+</html>

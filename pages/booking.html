@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Your Adventure — Highland Horizons</title>
+
+  <!--
+    Required shared CSS dependencies for all Highland Horizons pages:
+    1. Bootstrap 5.3 CSS (must load before layout.css)
+    2. ../assets/css/layout.css (automatically imports Libre Baskerville 400 & 700 and defines shared tokens)
+  -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/booking.css">
+</head>
+<body class="hh-booking-page" data-hh-active-page="booking">
+  <!-- Shared Header Placeholder -->
+  <div id="site-header"></div>
+
+  <!-- Main Booking Content -->
+  <main class="hh-booking-main">
+    <div class="container hh-booking-container px-3 px-md-4">
+      <!-- Step Indicator -->
+      <nav class="hh-booking-steps" aria-label="Booking progress">
+        <span class="hh-step-pill is-active" aria-current="step">
+          <span class="hh-step-num">1</span>
+          <span>Traveller Details</span>
+        </span>
+        <span class="hh-step-pill">
+          <span class="hh-step-num">2</span>
+          <span>Price Calculator</span>
+        </span>
+        <span class="hh-step-pill">
+          <span class="hh-step-num">3</span>
+          <span>Confirmation</span>
+        </span>
+      </nav>
+
+      <!-- Page Heading -->
+      <header class="hh-booking-hero">
+        <span class="hh-booking-eyebrow">Step 1 of 3 &middot; Reservation Request</span>
+        <h1 class="hh-booking-title">Book Your Adventure</h1>
+        <p class="hh-booking-subtitle">
+          Reserve your spot in Northern Pakistan by sharing your travel details below.
+          Next, you can customize add-ons and review your itemized trip estimate.
+        </p>
+      </header>
+
+      <!-- Package Selection Cards -->
+      <section class="hh-package-selector" aria-labelledby="packageSelectorHeading">
+        <div class="hh-selector-header">
+          <h2 class="hh-selector-heading" id="packageSelectorHeading">Choose Your Expedition Package</h2>
+          <p class="hh-selector-hint mb-0">Select a destination below or from the form dropdown</p>
+        </div>
+        <div class="row g-3" role="group" aria-label="Tour packages">
+          <div class="col-6 col-md-3">
+            <button
+              type="button"
+              class="hh-pkg-option-card is-selected"
+              data-package-id="hunza"
+              aria-pressed="true"
+            >
+              <div class="hh-pkg-thumb">
+                <img
+                  src="../assets/images/hunzaM.jpg"
+                  alt="Hunza Valley mountains and terraced orchards"
+                  class="hh-pkg-thumb-img"
+                >
+                <span class="hh-pkg-thumb-fallback" aria-hidden="true">Hunza</span>
+              </div>
+              <div class="hh-pkg-option-info">
+                <span class="hh-pkg-option-name">Hunza</span>
+                <span class="hh-pkg-option-meta">5 Days &middot; PKR 67,500</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <button
+              type="button"
+              class="hh-pkg-option-card"
+              data-package-id="skardu"
+              aria-pressed="false"
+            >
+              <div class="hh-pkg-thumb">
+                <img
+                  src="../assets/images/skarduM.jpg"
+                  alt="Skardu Valley alpine lakes and peaks"
+                  class="hh-pkg-thumb-img"
+                >
+                <span class="hh-pkg-thumb-fallback" aria-hidden="true">Skardu</span>
+              </div>
+              <div class="hh-pkg-option-info">
+                <span class="hh-pkg-option-name">Skardu</span>
+                <span class="hh-pkg-option-meta">7 Days &middot; PKR 101,500</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <button
+              type="button"
+              class="hh-pkg-option-card"
+              data-package-id="fairy-meadows"
+              aria-pressed="false"
+            >
+              <div class="hh-pkg-thumb">
+                <img
+                  src="../assets/images/fairymeadowsM.jpg"
+                  alt="Fairy Meadows pine forest facing Nanga Parbat"
+                  class="hh-pkg-thumb-img"
+                >
+                <span class="hh-pkg-thumb-fallback" aria-hidden="true">Fairy Meadows</span>
+              </div>
+              <div class="hh-pkg-option-info">
+                <span class="hh-pkg-option-name">Fairy Meadows</span>
+                <span class="hh-pkg-option-meta">4 Days &middot; PKR 48,000</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="col-6 col-md-3">
+            <button
+              type="button"
+              class="hh-pkg-option-card"
+              data-package-id="shogran"
+              aria-pressed="false"
+            >
+              <div class="hh-pkg-thumb">
+                <img
+                  src="../assets/images/shogranM.jpg"
+                  alt="Shogran cedar hills and Siri Paye meadows"
+                  class="hh-pkg-thumb-img"
+                >
+                <span class="hh-pkg-thumb-fallback" aria-hidden="true">Shogran</span>
+              </div>
+              <div class="hh-pkg-option-info">
+                <span class="hh-pkg-option-name">Shogran</span>
+                <span class="hh-pkg-option-meta">3 Days &middot; PKR 31,500</span>
+              </div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Two-Column Responsive Layout -->
+      <div class="row g-4 align-items-stretch">
+        <!-- Left Column: Package Visual Card -->
+        <div class="col-12 col-lg-5">
+          <aside class="hh-package-card" aria-label="Selected tour package summary">
+            <div class="hh-package-visual">
+              <!-- Scenic mountain fallback backdrop behind package photo -->
+              <svg
+                class="hh-package-artwork"
+                viewBox="0 0 640 400"
+                preserveAspectRatio="xMidYMid slice"
+                aria-hidden="true"
+              >
+                <defs>
+                  <linearGradient id="hhSkyGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#A7C7E7" />
+                    <stop offset="68%" stop-color="#DCECF7" />
+                    <stop offset="100%" stop-color="#F8F6ED" />
+                  </linearGradient>
+                  <linearGradient id="hhSunGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#F8F6ED" />
+                    <stop offset="100%" stop-color="#D9B382" />
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="400" fill="url(#hhSkyGrad)" />
+                <circle cx="505" cy="95" r="42" fill="url(#hhSunGrad)" opacity="0.92" />
+                <path
+                  d="M0 245 L95 145 L175 198 L275 98 L365 178 L455 112 L545 186 L640 132 L640 400 L0 400 Z"
+                  fill="#8BAFC9"
+                  opacity="0.72"
+                />
+                <path d="M275 98 L244 138 L266 132 L279 144 L296 130 L312 138 Z" fill="#F8F6ED" />
+                <path d="M455 112 L426 146 L445 141 L459 152 L474 140 L487 146 Z" fill="#F8F6ED" />
+                <path
+                  d="M0 275 L125 210 L245 268 L385 198 L515 256 L640 212 L640 400 L0 400 Z"
+                  fill="#1B5E3B"
+                  opacity="0.88"
+                />
+                <path
+                  d="M0 305 Q175 268 335 312 T640 292 L640 400 L0 400 Z"
+                  fill="#3F4F3A"
+                />
+                <path
+                  d="M0 336 Q190 302 365 344 T640 326 L640 400 L0 400 Z"
+                  fill="#A7C957"
+                  opacity="0.85"
+                />
+              </svg>
+
+              <img
+                id="selectedPackageImage"
+                class="hh-package-photo"
+                src="../assets/images/hunzaM.jpg"
+                alt="Hunza Valley mountains and terraced orchards"
+              >
+
+              <div class="hh-package-badges">
+                <span class="hh-badge-featured" id="selectedPackageBadge">Signature Expedition</span>
+                <span class="hh-badge-duration" id="selectedPackageDurationBadge">5 Days</span>
+              </div>
+            </div>
+
+            <div class="hh-package-body">
+              <span class="hh-package-location" id="selectedPackageLocation">Gilgit-Baltistan &middot; Northern Pakistan</span>
+              <h2 class="hh-package-name" id="selectedPackageName">Hunza</h2>
+
+              <div class="hh-package-meta">
+                <span class="hh-meta-chip">
+                  <svg class="hh-meta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+                    <path d="M12 7V12L15.5 14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                  <span id="selectedPackageDurationMeta">5 Days / 4 Nights</span>
+                </span>
+                <span class="hh-meta-chip">
+                  <svg class="hh-meta-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21C12 21 18.5 14.5 18.5 9.5C18.5 5.91 15.59 3 12 3C8.41 3 5.5 5.91 5.5 9.5C5.5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="9.5" r="2.2" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                  <span id="selectedPackagePlaceMeta">Karimabad &amp; Upper Hunza</span>
+                </span>
+              </div>
+
+              <p class="hh-package-description" id="selectedPackageDescription">
+                Journey along the Karakoram Highway into terraced apricot orchards, turquoise glacial lakes,
+                and centuries-old mountain fortresses framed by Rakaposhi and Ultar Sar.
+              </p>
+
+              <ul class="hh-package-highlights" id="selectedPackageHighlights">
+                <li>
+                  <svg class="hh-highlight-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Guided heritage walks through Baltit &amp; Altit Forts</span>
+                </li>
+                <li>
+                  <svg class="hh-highlight-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>Attabad Lake boat excursion &amp; Passu Cones viewpoint</span>
+                </li>
+                <li>
+                  <svg class="hh-highlight-check" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M5 13L9 17L19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                  <span>4 nights eco-lodge stays with daily breakfast included</span>
+                </li>
+              </ul>
+
+              <div class="hh-package-price-box">
+                <div>
+                  <span class="hh-price-label">Base Package Rate</span>
+                  <div class="hh-price-amount">
+                    <span id="selectedPackagePrice">PKR 67,500</span> <span class="hh-price-unit">per person</span>
+                  </div>
+                </div>
+              </div>
+
+              <p class="hh-package-note">
+                Group size adjustments and optional experiences can be configured on the next step.
+              </p>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Right Column: Booking Form -->
+        <div class="col-12 col-lg-7">
+          <section class="hh-form-card" aria-labelledby="bookingFormHeading">
+            <h2 class="hh-form-heading" id="bookingFormHeading">Traveller Information</h2>
+            <p class="hh-form-intro">
+              Fields marked with <span class="hh-required-mark">*</span> are required to continue to the price calculator.
+            </p>
+
+            <!-- Top Validation Alert Banner -->
+            <div class="hh-form-alert" id="bookingFormAlert" role="alert" aria-live="polite" hidden>
+              <svg class="hh-form-alert-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9.5" stroke="currentColor" stroke-width="1.8" />
+                <line x1="12" y1="7.5" x2="12" y2="13" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                <circle cx="12" cy="16.5" r="1" fill="currentColor" />
+              </svg>
+              <span>Please complete the form</span>
+            </div>
+
+            <form id="bookingForm" novalidate>
+              <div class="row g-3">
+                <!-- Tour Package Dropdown -->
+                <div class="col-12">
+                  <label for="tourPackage" class="form-label hh-form-label">
+                    Tour Package <span class="hh-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    class="form-select hh-select"
+                    id="tourPackage"
+                    name="package"
+                    required
+                    aria-describedby="tourPackageError"
+                  >
+                    <option value="hunza">Hunza &mdash; 5 Days (PKR 67,500 / person)</option>
+                    <option value="skardu">Skardu &mdash; 7 Days (PKR 101,500 / person)</option>
+                    <option value="fairy-meadows">Fairy Meadows &mdash; 4 Days (PKR 48,000 / person)</option>
+                    <option value="shogran">Shogran &mdash; 3 Days (PKR 31,500 / person)</option>
+                  </select>
+                  <div class="hh-field-error" id="tourPackageError" hidden></div>
+                </div>
+
+                <!-- Full Name -->
+                <div class="col-12">
+                  <label for="fullName" class="form-label hh-form-label">
+                    Full Name <span class="hh-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    class="form-control hh-input"
+                    id="fullName"
+                    name="fullName"
+                    placeholder="e.g. Ayesha Khan"
+                    autocomplete="name"
+                    required
+                    aria-describedby="fullNameError"
+                  >
+                  <div class="hh-field-error" id="fullNameError" hidden></div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="col-12 col-md-6">
+                  <label for="emailAddress" class="form-label hh-form-label">
+                    Email Address <span class="hh-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    class="form-control hh-input"
+                    id="emailAddress"
+                    name="email"
+                    placeholder="you@example.com"
+                    autocomplete="email"
+                    required
+                    aria-describedby="emailAddressError"
+                  >
+                  <div class="hh-field-error" id="emailAddressError" hidden></div>
+                </div>
+
+                <!-- Phone Number -->
+                <div class="col-12 col-md-6">
+                  <label for="phoneNumber" class="form-label hh-form-label">
+                    Phone Number <span class="hh-optional-tag">(Optional)</span>
+                  </label>
+                  <input
+                    type="tel"
+                    class="form-control hh-input"
+                    id="phoneNumber"
+                    name="phone"
+                    placeholder="+92 300 1234567"
+                    autocomplete="tel"
+                    aria-describedby="phoneNumberError"
+                  >
+                  <div class="hh-field-error" id="phoneNumberError" hidden></div>
+                </div>
+
+                <!-- Travel Date -->
+                <div class="col-12 col-md-6">
+                  <label for="travelDate" class="form-label hh-form-label">
+                    Travel Date <span class="hh-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    class="form-control hh-input"
+                    id="travelDate"
+                    name="travelDate"
+                    required
+                    aria-describedby="travelDateError"
+                  >
+                  <div class="hh-field-error" id="travelDateError" hidden></div>
+                </div>
+
+                <!-- Number of Travellers -->
+                <div class="col-12 col-md-6">
+                  <label for="travellerCount" class="form-label hh-form-label">
+                    Number of Travellers <span class="hh-required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select
+                    class="form-select hh-select"
+                    id="travellerCount"
+                    name="travellers"
+                    required
+                    aria-describedby="travellerCountError"
+                  >
+                    <option value="1">1 Traveller</option>
+                    <option value="2">2 Travellers</option>
+                    <option value="3">3 Travellers</option>
+                    <option value="4">4 Travellers</option>
+                    <option value="5">5 Travellers</option>
+                    <option value="6">6 Travellers</option>
+                    <option value="7">7 Travellers</option>
+                    <option value="8">8 Travellers</option>
+                    <option value="9">9 Travellers</option>
+                    <option value="10">10 Travellers</option>
+                  </select>
+                  <div class="hh-field-error" id="travellerCountError" hidden></div>
+                </div>
+
+                <!-- Special Requests -->
+                <div class="col-12">
+                  <label for="specialRequests" class="form-label hh-form-label">
+                    Special Requests <span class="hh-optional-tag">(Optional)</span>
+                  </label>
+                  <textarea
+                    class="form-control hh-textarea"
+                    id="specialRequests"
+                    name="specialRequests"
+                    rows="4"
+                    placeholder="Share dietary preferences, pickup details, accessibility needs, or rooming requests..."
+                    aria-describedby="specialRequestsHint"
+                  ></textarea>
+                  <p class="hh-field-hint mb-0" id="specialRequestsHint">
+                    Our mountain concierge team reviews every request prior to departure.
+                  </p>
+                </div>
+
+                <!-- Action Button -->
+                <div class="col-12 pt-2">
+                  <button type="submit" class="btn hh-cta-btn">
+                    <span>CONTINUE TO PRICE CALCULATOR</span>
+                    <svg class="hh-cta-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </button>
+                  <p class="hh-form-security-note">
+                    No immediate payment required. Your trip details are carried over to the next step.
+                  </p>
+                </div>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="site-footer"></div>
+
+  <!--
+    Required shared JavaScript dependencies for all Highland Horizons pages:
+    1. Bootstrap 5.3 Bundle JS (includes Popper for dropdowns and mobile collapse)
+    2. ../assets/js/layout.js (loads components/header.html and components/footer.html via fetch())
+  -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../assets/js/layout.js"></script>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var STORAGE_KEY = "hhBookingData";
+      var PACKAGES = {
+        hunza: {
+          id: "hunza",
+          name: "Hunza",
+          duration: "5 Days",
+          durationDetail: "5 Days / 4 Nights",
+          pricePerPerson: 67500,
+          currency: "PKR",
+          image: "../assets/images/hunzaM.jpg",
+          imageAlt: "Hunza Valley mountains and terraced orchards",
+          badge: "Signature Expedition",
+          location: "Gilgit-Baltistan \u00b7 Northern Pakistan",
+          placeMeta: "Karimabad & Upper Hunza",
+          description:
+            "Journey along the Karakoram Highway into terraced apricot orchards, turquoise glacial lakes, and centuries-old mountain fortresses framed by Rakaposhi and Ultar Sar.",
+          highlights: [
+            "Guided heritage walks through Baltit & Altit Forts",
+            "Attabad Lake boat excursion & Passu Cones viewpoint",
+            "4 nights eco-lodge stays with daily breakfast included"
+          ]
+        },
+        skardu: {
+          id: "skardu",
+          name: "Skardu",
+          duration: "7 Days",
+          durationDetail: "7 Days / 6 Nights",
+          pricePerPerson: 101500,
+          currency: "PKR",
+          image: "../assets/images/skarduM.jpg",
+          imageAlt: "Skardu Valley alpine lakes and peaks",
+          badge: "Grand Alpine Tour",
+          location: "Baltistan \u00b7 Northern Pakistan",
+          placeMeta: "Skardu, Shigar & Deosai Plains",
+          description:
+            "Traverse high-altitude plateaus and mirror-still alpine lakes from Shangrila and Upper Kachura to the wildflower expanses of Deosai National Park.",
+          highlights: [
+            "Deosai National Park & Sheosar Lake full-day excursion",
+            "Upper Kachura Lake, Cold Desert & Shigar Fort tour",
+            "6 nights mountain resort stays with daily breakfast included"
+          ]
+        },
+        "fairy-meadows": {
+          id: "fairy-meadows",
+          name: "Fairy Meadows",
+          duration: "4 Days",
+          durationDetail: "4 Days / 3 Nights",
+          pricePerPerson: 48000,
+          currency: "PKR",
+          image: "../assets/images/fairymeadowsM.jpg",
+          imageAlt: "Fairy Meadows pine forest facing Nanga Parbat",
+          badge: "Trekker's Choice",
+          location: "Diamer \u00b7 Nanga Parbat Base",
+          placeMeta: "Raikot, Fairy Meadows & Beyal",
+          description:
+            "Ride a thrilling mountain jeep track from Raikot Bridge and hike through fragrant pine forests to camp beneath the towering Rupal and Diamir walls of Nanga Parbat.",
+          highlights: [
+            "Raikot Bridge to Tattu mountain jeep transfer included",
+            "Guided alpine trail walk to Beyal Camp viewpoint",
+            "3 nights wooden cabin & alpine camp stays with breakfast"
+          ]
+        },
+        shogran: {
+          id: "shogran",
+          name: "Shogran",
+          duration: "3 Days",
+          durationDetail: "3 Days / 2 Nights",
+          pricePerPerson: 31500,
+          currency: "PKR",
+          image: "../assets/images/shogranM.jpg",
+          imageAlt: "Shogran cedar hills and Siri Paye meadows",
+          badge: "Weekend Getaway",
+          location: "Kaghan Valley \u00b7 Khyber Pakhtunkhwa",
+          placeMeta: "Shogran & Siri Paye Meadows",
+          description:
+            "Unwind amidst lush cedar forests and rolling emerald meadows in Kaghan Valley with sweeping views of Makra Peak and crisp alpine air.",
+          highlights: [
+            "4x4 jeep excursion to Siri Paye alpine meadows",
+            "Panoramic viewpoints facing Makra Peak & Malika Parbat",
+            "2 nights hillside chalet accommodation with breakfast"
+          ]
+        }
+      };
+
+      var form = document.getElementById("bookingForm");
+      var alertBanner = document.getElementById("bookingFormAlert");
+      var packageSelect = document.getElementById("tourPackage");
+      var packageCards = document.querySelectorAll(".hh-pkg-option-card[data-package-id]");
+      var fullNameInput = document.getElementById("fullName");
+      var emailInput = document.getElementById("emailAddress");
+      var phoneInput = document.getElementById("phoneNumber");
+      var travelDateInput = document.getElementById("travelDate");
+      var travellerSelect = document.getElementById("travellerCount");
+      var specialRequestsInput = document.getElementById("specialRequests");
+
+      var previewImg = document.getElementById("selectedPackageImage");
+      var previewBadge = document.getElementById("selectedPackageBadge");
+      var previewDurationBadge = document.getElementById("selectedPackageDurationBadge");
+      var previewLocation = document.getElementById("selectedPackageLocation");
+      var previewName = document.getElementById("selectedPackageName");
+      var previewDurationMeta = document.getElementById("selectedPackageDurationMeta");
+      var previewPlaceMeta = document.getElementById("selectedPackagePlaceMeta");
+      var previewDescription = document.getElementById("selectedPackageDescription");
+      var previewHighlights = document.getElementById("selectedPackageHighlights");
+      var previewPrice = document.getElementById("selectedPackagePrice");
+
+      if (!form || !packageSelect) {
+        return;
+      }
+
+      var currentPackageId = "hunza";
+      var savedAddons = null;
+
+      function formatPkr(amount) {
+        return "PKR " + Number(amount).toLocaleString("en-US");
+      }
+
+      function normalizePackageKey(rawValue) {
+        if (!rawValue) return null;
+        var normalized = String(rawValue).trim().toLowerCase().replace(/\s+/g, "-");
+        if (PACKAGES[normalized]) return normalized;
+        if (normalized.indexOf("hunza") !== -1) return "hunza";
+        if (normalized.indexOf("skardu") !== -1) return "skardu";
+        if (normalized.indexOf("fairy") !== -1) return "fairy-meadows";
+        if (normalized.indexOf("shogran") !== -1) return "shogran";
+        return null;
+      }
+
+      function bindImageFallback(imgEl) {
+        if (!imgEl) return;
+        imgEl.addEventListener("error", function () {
+          imgEl.classList.add("is-img-missing");
+        });
+        imgEl.addEventListener("load", function () {
+          imgEl.classList.remove("is-img-missing");
+        });
+      }
+
+      document.querySelectorAll(".hh-pkg-thumb-img").forEach(bindImageFallback);
+      bindImageFallback(previewImg);
+
+      function renderHighlights(highlights) {
+        if (!previewHighlights) return;
+        previewHighlights.innerHTML = "";
+        highlights.forEach(function (text) {
+          var li = document.createElement("li");
+          var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+          svg.setAttribute("class", "hh-highlight-check");
+          svg.setAttribute("viewBox", "0 0 24 24");
+          svg.setAttribute("fill", "none");
+          svg.setAttribute("aria-hidden", "true");
+
+          var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", "M5 13L9 17L19 7");
+          path.setAttribute("stroke", "currentColor");
+          path.setAttribute("stroke-width", "2");
+          path.setAttribute("stroke-linecap", "round");
+          path.setAttribute("stroke-linejoin", "round");
+          svg.appendChild(path);
+
+          var span = document.createElement("span");
+          span.textContent = text;
+
+          li.appendChild(svg);
+          li.appendChild(span);
+          previewHighlights.appendChild(li);
+        });
+      }
+
+      function selectPackage(packageId) {
+        var pkg = PACKAGES[packageId] || PACKAGES.hunza;
+        currentPackageId = pkg.id;
+
+        if (packageSelect.value !== pkg.id) {
+          packageSelect.value = pkg.id;
+        }
+
+        packageCards.forEach(function (card) {
+          var isSelected = card.getAttribute("data-package-id") === pkg.id;
+          card.classList.toggle("is-selected", isSelected);
+          card.setAttribute("aria-pressed", String(isSelected));
+        });
+
+        if (previewImg) {
+          previewImg.classList.remove("is-img-missing");
+          previewImg.setAttribute("src", pkg.image);
+          previewImg.setAttribute("alt", pkg.imageAlt);
+        }
+        if (previewBadge) previewBadge.textContent = pkg.badge;
+        if (previewDurationBadge) previewDurationBadge.textContent = pkg.duration;
+        if (previewLocation) previewLocation.textContent = pkg.location;
+        if (previewName) previewName.textContent = pkg.name;
+        if (previewDurationMeta) previewDurationMeta.textContent = pkg.durationDetail;
+        if (previewPlaceMeta) previewPlaceMeta.textContent = pkg.placeMeta;
+        if (previewDescription) previewDescription.textContent = pkg.description;
+        if (previewPrice) previewPrice.textContent = formatPkr(pkg.pricePerPerson);
+        renderHighlights(pkg.highlights);
+      }
+
+      packageCards.forEach(function (card) {
+        card.addEventListener("click", function () {
+          var id = card.getAttribute("data-package-id");
+          selectPackage(id);
+          if (packageSelect.classList.contains("is-invalid")) {
+            validateForm(false);
+          }
+        });
+      });
+
+      packageSelect.addEventListener("change", function () {
+        selectPackage(packageSelect.value);
+      });
+
+      // Set minimum selectable travel date to today (local date)
+      var now = new Date();
+      var year = now.getFullYear();
+      var month = String(now.getMonth() + 1).padStart(2, "0");
+      var day = String(now.getDate()).padStart(2, "0");
+      var todayStr = year + "-" + month + "-" + day;
+      travelDateInput.setAttribute("min", todayStr);
+
+      // Restore any previously saved booking details if returning to this page
+      try {
+        var savedRaw = localStorage.getItem(STORAGE_KEY);
+        if (savedRaw) {
+          var saved = JSON.parse(savedRaw);
+          if (saved && typeof saved === "object") {
+            var savedPkgId = normalizePackageKey(saved.packageId || saved.packageName);
+            if (savedPkgId) currentPackageId = savedPkgId;
+            if (saved.fullName) fullNameInput.value = saved.fullName;
+            if (saved.email) emailInput.value = saved.email;
+            if (saved.phone) phoneInput.value = saved.phone;
+            if (saved.travelDate) travelDateInput.value = saved.travelDate;
+            if (saved.travellers && Number(saved.travellers) >= 1 && Number(saved.travellers) <= 10) {
+              travellerSelect.value = String(saved.travellers);
+            }
+            if (saved.specialRequests) specialRequestsInput.value = saved.specialRequests;
+            if (Array.isArray(saved.addons)) savedAddons = saved.addons;
+          }
+        }
+      } catch (e) {
+        // Ignore storage read errors in restricted environments
+      }
+
+      // Query string ?package=... takes precedence if provided
+      var urlParams = new URLSearchParams(window.location.search);
+      var queryPkg = normalizePackageKey(urlParams.get("packageId") || urlParams.get("package"));
+      if (queryPkg) {
+        currentPackageId = queryPkg;
+      }
+
+      selectPackage(currentPackageId);
+
+      function setFieldError(inputEl, errorId, message) {
+        var errorEl = document.getElementById(errorId);
+        if (!errorEl) return;
+
+        if (message) {
+          inputEl.classList.add("is-invalid");
+          inputEl.setAttribute("aria-invalid", "true");
+          errorEl.textContent = message;
+          errorEl.hidden = false;
+        } else {
+          inputEl.classList.remove("is-invalid");
+          inputEl.removeAttribute("aria-invalid");
+          errorEl.textContent = "";
+          errorEl.hidden = true;
+        }
+      }
+
+      function isValidEmail(value) {
+        return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value);
+      }
+
+      function isValidPhone(value) {
+        if (!value) return true; // Phone is optional
+        if (!/^[+\d\s\-()]{7,20}$/.test(value)) return false;
+        var digits = value.match(/\d/g);
+        return Boolean(digits && digits.length >= 7 && digits.length <= 15);
+      }
+
+      function validateForm(showBanner) {
+        var firstInvalid = null;
+        var hasErrors = false;
+
+        if (!PACKAGES[packageSelect.value]) {
+          setFieldError(packageSelect, "tourPackageError", "Please choose a tour package");
+          firstInvalid = firstInvalid || packageSelect;
+          hasErrors = true;
+        } else {
+          setFieldError(packageSelect, "tourPackageError", "");
+        }
+
+        var fullNameVal = fullNameInput.value.trim();
+        if (!fullNameVal) {
+          setFieldError(fullNameInput, "fullNameError", "This field is required");
+          firstInvalid = firstInvalid || fullNameInput;
+          hasErrors = true;
+        } else {
+          setFieldError(fullNameInput, "fullNameError", "");
+        }
+
+        var emailVal = emailInput.value.trim();
+        if (!emailVal) {
+          setFieldError(emailInput, "emailAddressError", "This field is required");
+          firstInvalid = firstInvalid || emailInput;
+          hasErrors = true;
+        } else if (!isValidEmail(emailVal)) {
+          setFieldError(emailInput, "emailAddressError", "Please enter a valid email address");
+          firstInvalid = firstInvalid || emailInput;
+          hasErrors = true;
+        } else {
+          setFieldError(emailInput, "emailAddressError", "");
+        }
+
+        var phoneVal = phoneInput.value.trim();
+        if (!isValidPhone(phoneVal)) {
+          setFieldError(phoneInput, "phoneNumberError", "Please enter a valid phone number");
+          firstInvalid = firstInvalid || phoneInput;
+          hasErrors = true;
+        } else {
+          setFieldError(phoneInput, "phoneNumberError", "");
+        }
+
+        var travelDateVal = travelDateInput.value.trim();
+        if (!travelDateVal) {
+          setFieldError(travelDateInput, "travelDateError", "This field is required");
+          firstInvalid = firstInvalid || travelDateInput;
+          hasErrors = true;
+        } else if (travelDateVal < todayStr) {
+          setFieldError(travelDateInput, "travelDateError", "Please select today or a future travel date");
+          firstInvalid = firstInvalid || travelDateInput;
+          hasErrors = true;
+        } else {
+          setFieldError(travelDateInput, "travelDateError", "");
+        }
+
+        var travellersVal = Number(travellerSelect.value);
+        if (!travellerSelect.value || isNaN(travellersVal) || travellersVal < 1 || travellersVal > 10) {
+          setFieldError(travellerSelect, "travellerCountError", "This field is required");
+          firstInvalid = firstInvalid || travellerSelect;
+          hasErrors = true;
+        } else {
+          setFieldError(travellerSelect, "travellerCountError", "");
+        }
+
+        if (showBanner) {
+          alertBanner.hidden = !hasErrors;
+        } else if (!hasErrors) {
+          alertBanner.hidden = true;
+        }
+
+        return {
+          valid: !hasErrors,
+          firstInvalid: firstInvalid
+        };
+      }
+
+      // Live validation cleanup as user types or updates fields
+      [packageSelect, fullNameInput, emailInput, phoneInput, travelDateInput, travellerSelect].forEach(function (el) {
+        var eventName = el.tagName === "SELECT" || el.type === "date" ? "change" : "input";
+        el.addEventListener(eventName, function () {
+          if (el.classList.contains("is-invalid") || !alertBanner.hidden) {
+            validateForm(false);
+          }
+        });
+      });
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        var result = validateForm(true);
+        if (!result.valid) {
+          if (result.firstInvalid) {
+            result.firstInvalid.focus();
+          }
+          return;
+        }
+
+        var selectedPkg = PACKAGES[packageSelect.value] || PACKAGES.hunza;
+        var bookingData = {
+          packageId: selectedPkg.id,
+          packageName: selectedPkg.name,
+          duration: selectedPkg.duration,
+          pricePerPerson: selectedPkg.pricePerPerson,
+          image: selectedPkg.image,
+          currency: selectedPkg.currency,
+          fullName: fullNameInput.value.trim(),
+          email: emailInput.value.trim(),
+          phone: phoneInput.value.trim(),
+          travelDate: travelDateInput.value.trim(),
+          travellers: Number(travellerSelect.value),
+          specialRequests: specialRequestsInput.value.trim(),
+          submittedAt: new Date().toISOString()
+        };
+
+        if (savedAddons) {
+          bookingData.addons = savedAddons;
+        }
+
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(bookingData));
+        } catch (e) {
+          // Proceed with URL parameters even if localStorage is unavailable
+        }
+
+        var params = new URLSearchParams({
+          packageId: bookingData.packageId,
+          package: bookingData.packageName,
+          duration: bookingData.duration,
+          pricePerPerson: String(bookingData.pricePerPerson),
+          image: bookingData.image,
+          fullName: bookingData.fullName,
+          email: bookingData.email,
+          phone: bookingData.phone,
+          travelDate: bookingData.travelDate,
+          travellers: String(bookingData.travellers),
+          specialRequests: bookingData.specialRequests
+        });
+
+        window.location.href = "price-calculator.html?" + params.toString();
+      });
+    })();
+  </script>
+</body>
+</html>
