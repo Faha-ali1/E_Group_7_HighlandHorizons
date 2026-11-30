@@ -22,11 +22,12 @@
 | Contact form with validation (name, email, message) | Forms & Input | Contact | Faha Ali (26I-3258) |
 | Loading and success states after sending the message | Interaction | Contact | Faha Ali (26I-3258) |
 | Message draft saved in localStorage | State & Memory | Contact | Faha Ali (26I-3258) |
+| Live character counter (500 limit) with remaining count and colour change | Logic & Calculation | Contact | Faha Ali (26I-3258) |
 
 ## Contribution
 
 |Name|Roll Number|Pages Built|Features Built|
 |-|-|-|-|
 |Muhammad Abdullah (GitHub: codeabdullah007, early commits as abdullah-7576)|26I-3255|Login / Sign up, Find Your Trip, Reviews \& FAQ; shared header \& footer|Form validation, password strength meter, localStorage login, quiz scoring, rating calculator, review modal, FAQ accordion|
-| Faha Ali (GitHub: Faha-ali1) | 26I-3258 | Home, About Us, Contact | Destinations grid from JS array, story and mission from JS array, contact form validation, form states, saved draft |
+| Faha Ali (GitHub: Faha-ali1) | 26I-3258 | Home, About Us, Contact | Destinations grid from JS array, story and mission from JS array, contact form validation, form states, saved draft, character counter |
 
