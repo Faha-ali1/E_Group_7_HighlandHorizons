@@ -129,12 +129,6 @@
   box-shadow: none;
 }
 
-.hh-search-icon {
-  width: 21px;
-  height: 21px;
-  display: block;
-}
-
 .hh-toggler {
   border: 0;
   padding: 6px;
@@ -268,72 +262,6 @@
   background-color: #14492d;
   border-color: #14492d;
   color: var(--hh-cream);
-}
-
-/* Search panel toggled by search icon */
-.hh-search-panel {
-  background-color: var(--hh-cream);
-  border-top: 1px solid rgba(27, 94, 59, 0.2);
-}
-
-.hh-search-inner {
-  max-width: 1440px;
-  margin: 0 auto;
-  padding: 12px 20px;
-}
-
-.hh-search-form {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.hh-search-input {
-  border: 1px solid var(--hh-forest-green);
-  background-color: #ffffff;
-  color: var(--hh-forest-green);
-  font-family: var(--hh-font-serif);
-  font-size: 14px;
-  border-radius: 6px;
-  padding: 8px 12px;
-  min-width: 0;
-}
-
-.hh-search-input:focus {
-  border-color: var(--hh-forest-green);
-  box-shadow: 0 0 0 0.2rem rgba(27, 94, 59, 0.18);
-}
-
-.hh-search-submit {
-  background-color: var(--hh-forest-green);
-  color: var(--hh-cream);
-  border-radius: 6px;
-  font-size: 14px;
-  font-weight: 700;
-  padding: 8px 16px;
-  flex-shrink: 0;
-}
-
-.hh-search-submit:hover,
-.hh-search-submit:focus-visible {
-  background-color: #14492d;
-  color: var(--hh-cream);
-}
-
-.hh-search-close {
-  color: var(--hh-forest-green);
-  font-size: 22px;
-  line-height: 1;
-  padding: 4px 10px;
-  border: 0;
-  background: transparent;
-  flex-shrink: 0;
-}
-
-.hh-search-status {
-  margin-top: 8px;
-  font-size: 13px;
-  color: var(--hh-olive-green);
 }
 
 /* ==========================================================================
@@ -574,11 +502,6 @@ a.hh-contact-item:focus-visible {
     gap: 30px;
   }
 
-  .hh-search-icon {
-    width: 24px;
-    height: 24px;
-  }
-
   .hh-hamburger-icon {
     width: 24px;
     height: 18px;
@@ -609,15 +532,6 @@ a.hh-contact-item:focus-visible {
 
   .hh-nav-link:hover {
     opacity: 0.78;
-  }
-
-  .hh-search-inner {
-    padding: 14px 40px;
-  }
-
-  .hh-search-form {
-    max-width: 560px;
-    margin-left: auto;
   }
 
   /* Footer 4-column desktop layout */

@@ -1,0 +1,679 @@
+/* ==========================================================================
+   Highland Horizons — Traveller Reviews & FAQ Page Styles
+   Reuses design tokens (--hh-*) from layout.css
+   ========================================================================== */
+
+:root {
+  --hh-error-red: #b42318;
+  --hh-summary-bg: #eaede1;
+  --hh-bar-track: #d4dbc8;
+  --hh-card-border: rgba(63, 79, 58, 0.2);
+  --hh-muted-olive: rgba(63, 79, 58, 0.78);
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--hh-cream);
+  font-family: var(--hh-font-serif);
+  color: var(--hh-olive-green);
+}
+
+.hh-reviews-main {
+  flex: 1 0 auto;
+  padding: 2.5rem 1rem 4rem;
+}
+
+.hh-reviews-container {
+  max-width: 960px;
+}
+
+/* ==========================================================================
+   HEADINGS
+   ========================================================================== */
+
+.hh-page-heading,
+.hh-section-heading {
+  color: var(--hh-forest-green);
+  font-weight: 700;
+  line-height: 1.22;
+}
+
+.hh-page-heading {
+  font-size: 2.25rem;
+  margin-bottom: 1.75rem;
+}
+
+.hh-section-heading {
+  font-size: 1.85rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ==========================================================================
+   RATING SUMMARY CARD
+   ========================================================================== */
+
+.hh-summary-card {
+  background-color: var(--hh-summary-bg);
+  border-radius: 12px;
+  padding: 2rem 2.25rem;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 2.25rem;
+  align-items: center;
+  margin-bottom: 1.75rem;
+}
+
+.hh-summary-score {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hh-average-number {
+  font-size: 3.35rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--hh-forest-green);
+}
+
+.hh-summary-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  font-size: 1.05rem;
+  color: var(--hh-forest-green);
+  margin: 0.6rem 0 0.35rem;
+}
+
+.hh-star-muted {
+  color: rgba(27, 94, 59, 0.25);
+}
+
+.hh-summary-count {
+  font-size: 0.84rem;
+  color: var(--hh-muted-olive);
+}
+
+.hh-summary-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.hh-bar-row {
+  display: grid;
+  grid-template-columns: 34px 1fr 28px;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.82rem;
+  color: var(--hh-olive-green);
+}
+
+.hh-bar-label {
+  white-space: nowrap;
+  font-weight: 400;
+}
+
+.hh-bar-track {
+  height: 7px;
+  background-color: var(--hh-bar-track);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.hh-bar-fill {
+  height: 100%;
+  background-color: var(--hh-forest-green);
+  border-radius: 999px;
+  min-width: 0;
+}
+
+.hh-bar-count {
+  text-align: right;
+  font-size: 0.8rem;
+  color: var(--hh-muted-olive);
+}
+
+/* ==========================================================================
+   FILTER & WRITE REVIEW CONTROLS
+   ========================================================================== */
+
+.hh-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.hh-filter-select {
+  min-width: 148px;
+  background-color: rgba(255, 255, 255, 0.75);
+  border: 1px solid var(--hh-card-border);
+  border-radius: 8px;
+  color: var(--hh-forest-green);
+  font-family: var(--hh-font-serif);
+  font-size: 0.88rem;
+  padding: 0.6rem 2.25rem 0.6rem 1rem;
+  cursor: pointer;
+}
+
+.hh-filter-select:focus {
+  border-color: var(--hh-forest-green);
+  box-shadow: none;
+}
+
+.hh-write-btn {
+  background-color: var(--hh-forest-green);
+  border: 1px solid var(--hh-forest-green);
+  border-radius: 8px;
+  color: var(--hh-cream);
+  font-family: var(--hh-font-serif);
+  font-size: 0.88rem;
+  font-weight: 700;
+  padding: 0.65rem 1.45rem;
+  white-space: nowrap;
+}
+
+.hh-write-btn:hover,
+.hh-write-btn:focus-visible {
+  background-color: #14492d;
+  border-color: #14492d;
+  color: var(--hh-cream);
+}
+
+/* ==========================================================================
+   SUCCESS BANNER
+   ========================================================================== */
+
+.hh-success-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  background-color: rgba(167, 201, 87, 0.22);
+  border: 1px solid var(--hh-forest-green);
+  border-radius: 8px;
+  padding: 0.85rem 1.1rem;
+  margin-bottom: 1.25rem;
+  color: var(--hh-forest-green);
+  font-size: 0.88rem;
+}
+
+.hh-success-banner[hidden] {
+  display: none;
+}
+
+.hh-banner-dismiss {
+  background: transparent;
+  border: 0;
+  color: var(--hh-forest-green);
+  font-size: 1.25rem;
+  line-height: 1;
+  padding: 0.1rem 0.35rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+/* ==========================================================================
+   REVIEW CARDS & EMPTY STATE
+   ========================================================================== */
+
+.hh-reviews-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.hh-review-card {
+  background-color: rgba(255, 255, 255, 0.72);
+  border: 1px solid var(--hh-card-border);
+  border-radius: 10px;
+  padding: 1.55rem 1.75rem;
+}
+
+.hh-review-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.hh-review-author {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--hh-forest-green);
+  margin-bottom: 0.2rem;
+}
+
+.hh-review-date {
+  font-size: 0.78rem;
+  color: var(--hh-muted-olive);
+  margin-bottom: 0;
+}
+
+.hh-review-stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.16rem;
+  font-size: 0.92rem;
+  color: var(--hh-forest-green);
+  flex-shrink: 0;
+}
+
+.hh-review-title {
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--hh-forest-green);
+  margin-bottom: 0.5rem;
+}
+
+.hh-review-text {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--hh-olive-green);
+  margin-bottom: 0;
+}
+
+.hh-empty-state {
+  background-color: rgba(255, 255, 255, 0.65);
+  border: 1px dashed var(--hh-card-border);
+  border-radius: 10px;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+}
+
+.hh-empty-title {
+  color: var(--hh-forest-green);
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.45rem;
+}
+
+.hh-empty-text {
+  font-size: 0.9rem;
+  color: var(--hh-muted-olive);
+  margin-bottom: 1rem;
+}
+
+.hh-reset-filter-btn {
+  background: transparent;
+  border: 1px solid var(--hh-forest-green);
+  border-radius: 6px;
+  color: var(--hh-forest-green);
+  font-family: var(--hh-font-serif);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.45rem 1rem;
+  cursor: pointer;
+}
+
+.hh-reset-filter-btn:hover,
+.hh-reset-filter-btn:focus-visible {
+  background-color: var(--hh-forest-green);
+  color: var(--hh-cream);
+}
+
+/* ==========================================================================
+   FAQ ACCORDION
+   ========================================================================== */
+
+.hh-faq-section {
+  margin-top: 3.5rem;
+}
+
+.hh-faq-list {
+  border-top: 1px solid var(--hh-card-border);
+}
+
+.hh-faq-item {
+  border-bottom: 1px solid var(--hh-card-border);
+}
+
+.hh-faq-trigger {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 1.25rem 0.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  text-align: left;
+  font-family: var(--hh-font-serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--hh-forest-green);
+  cursor: pointer;
+}
+
+.hh-faq-trigger:hover {
+  opacity: 0.85;
+}
+
+.hh-faq-icon {
+  font-size: 1.25rem;
+  font-weight: 400;
+  line-height: 1;
+  color: var(--hh-forest-green);
+  flex-shrink: 0;
+}
+
+.hh-faq-panel {
+  padding: 0 0.25rem 1.35rem;
+}
+
+.hh-faq-panel[hidden] {
+  display: none;
+}
+
+.hh-faq-answer {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--hh-olive-green);
+  margin-bottom: 0;
+}
+
+/* ==========================================================================
+   WRITE A REVIEW MODAL
+   ========================================================================== */
+
+.hh-modal-content {
+  background-color: var(--hh-cream);
+  border: 1.5px solid var(--hh-forest-green);
+  border-radius: 12px;
+  color: var(--hh-olive-green);
+  font-family: var(--hh-font-serif);
+}
+
+.hh-modal-header {
+  border-bottom: 1px solid rgba(27, 94, 59, 0.2);
+  padding: 1.15rem 1.4rem;
+}
+
+.hh-modal-title {
+  color: var(--hh-forest-green);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.hh-modal-body {
+  padding: 1.3rem 1.4rem;
+}
+
+.hh-field-group {
+  margin-bottom: 1.15rem;
+}
+
+.hh-label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.45rem;
+}
+
+.hh-field-label {
+  display: block;
+  color: var(--hh-forest-green);
+  font-size: 0.88rem;
+  font-weight: 700;
+  margin-bottom: 0.4rem;
+}
+
+.hh-optional-tag {
+  font-weight: 400;
+  font-size: 0.8rem;
+  color: var(--hh-muted-olive);
+}
+
+.hh-char-count {
+  font-size: 0.78rem;
+  color: var(--hh-muted-olive);
+}
+
+.hh-field-input {
+  background-color: #ffffff;
+  border: 1px solid rgba(63, 79, 58, 0.28);
+  border-radius: 7px;
+  color: var(--hh-olive-green);
+  font-family: var(--hh-font-serif);
+  font-size: 0.9rem;
+  padding: 0.65rem 0.85rem;
+}
+
+.hh-field-input:focus {
+  border-color: var(--hh-forest-green);
+  box-shadow: none;
+}
+
+.hh-field-input.is-invalid-field {
+  border-color: var(--hh-error-red);
+}
+
+.hh-textarea-input {
+  resize: vertical;
+  min-height: 104px;
+}
+
+/* Star Picker */
+.hh-star-picker {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+.hh-star-btn {
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.15rem 0.28rem;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: rgba(63, 79, 58, 0.28);
+  cursor: pointer;
+}
+
+.hh-star-btn.is-filled,
+.hh-star-btn.is-hovered {
+  color: var(--hh-forest-green);
+}
+
+.hh-star-value-text {
+  margin-left: 0.55rem;
+  font-size: 0.82rem;
+  color: var(--hh-muted-olive);
+}
+
+/* Inline validation error (strictly red for errors only) */
+.hh-field-error {
+  color: var(--hh-error-red);
+  font-size: 0.8rem;
+  margin-top: 0.35rem;
+  margin-bottom: 0;
+}
+
+.hh-modal-footer {
+  border-top: 1px solid rgba(27, 94, 59, 0.2);
+  padding: 0.95rem 1.4rem;
+  gap: 0.65rem;
+}
+
+.hh-modal-cancel-btn {
+  background: transparent;
+  border: 1px solid var(--hh-forest-green);
+  border-radius: 7px;
+  color: var(--hh-forest-green);
+  font-family: var(--hh-font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.55rem 1.1rem;
+}
+
+.hh-modal-cancel-btn:hover,
+.hh-modal-cancel-btn:focus-visible {
+  background-color: rgba(27, 94, 59, 0.08);
+  color: var(--hh-forest-green);
+}
+
+.hh-modal-submit-btn {
+  background-color: var(--hh-forest-green);
+  border: 1px solid var(--hh-forest-green);
+  border-radius: 7px;
+  color: var(--hh-cream);
+  font-family: var(--hh-font-serif);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 0.55rem 1.25rem;
+}
+
+.hh-modal-submit-btn:hover,
+.hh-modal-submit-btn:focus-visible {
+  background-color: #14492d;
+  border-color: #14492d;
+  color: var(--hh-cream);
+}
+
+/* ==========================================================================
+   VISIBLE FOCUS STATES (Accessibility)
+   ========================================================================== */
+
+.hh-filter-select:focus-visible,
+.hh-write-btn:focus-visible,
+.hh-banner-dismiss:focus-visible,
+.hh-reset-filter-btn:focus-visible,
+.hh-faq-trigger:focus-visible,
+.hh-field-input:focus-visible,
+.hh-star-btn:focus-visible,
+.hh-modal-cancel-btn:focus-visible,
+.hh-modal-submit-btn:focus-visible,
+.hh-modal-x:focus-visible {
+  outline: 2.5px solid var(--hh-forest-green);
+  outline-offset: 2px;
+}
+
+.hh-field-input.is-invalid-field:focus-visible {
+  outline: 2.5px solid var(--hh-error-red);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   RESPONSIVE REFINEMENTS (Mobile Design Match)
+   ========================================================================== */
+
+@media (max-width: 767.98px) {
+  .hh-reviews-main {
+    padding: 1.75rem 0.65rem 3rem;
+  }
+
+  .hh-page-heading {
+    font-size: 1.85rem;
+    margin-bottom: 1.35rem;
+  }
+
+  .hh-section-heading {
+    font-size: 1.55rem;
+    margin-bottom: 1.15rem;
+  }
+
+  /* Summary card stacks score block above breakdown bars */
+  .hh-summary-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    padding: 1.65rem 1.35rem;
+  }
+
+  /* Filter & Write Review button sit side by side cleanly on mobile */
+  .hh-controls-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+  }
+
+  .hh-filter-select,
+  .hh-write-btn {
+    width: 100%;
+  }
+
+  /* Review card stacks stars below date on mobile */
+  .hh-review-card {
+    padding: 1.35rem 1.25rem;
+  }
+
+  .hh-review-header {
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+}
+
+/* ==========================================================================
+   SUBTLE ANIMATIONS (wrapped in prefers-reduced-motion)
+   ========================================================================== */
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes hhRiseFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes hhBannerFadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hh-summary-card {
+    animation: hhRiseFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hh-review-card {
+    animation: hhRiseFadeIn 320ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hh-bar-fill {
+    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .hh-write-btn,
+  .hh-reset-filter-btn,
+  .hh-modal-submit-btn {
+    transition:
+      background-color 180ms ease,
+      border-color 180ms ease,
+      color 180ms ease,
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .hh-write-btn:hover,
+  .hh-modal-submit-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(27, 94, 59, 0.2);
+  }
+
+  .hh-star-btn {
+    transition: color 140ms ease, transform 140ms ease;
+  }
+
+  .hh-star-btn:hover {
+    transform: scale(1.1);
+  }
+
+  .hh-success-banner:not([hidden]) {
+    animation: hhBannerFadeIn 260ms ease-out both;
+  }
+}
