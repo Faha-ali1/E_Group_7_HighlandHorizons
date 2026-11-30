@@ -19,7 +19,7 @@
       pricePerPerson: 67500,
       badge: "Signature Expedition",
       location: "Gilgit-Baltistan \u00b7 Northern Pakistan",
-      image: "../assets/images/hunza.jpg",
+      image: "../assets/images/hunzaM.jpg",
       imageAlt: "Hunza Valley mountains and terraced orchards"
     },
     skardu: {
@@ -30,7 +30,7 @@
       pricePerPerson: 101500,
       badge: "Grand Alpine Tour",
       location: "Baltistan \u00b7 Northern Pakistan",
-      image: "../assets/images/skardu.jpg",
+      image: "../assets/images/skarduM.jpg",
       imageAlt: "Skardu Valley alpine lakes and peaks"
     },
     "fairy-meadows": {
@@ -41,7 +41,7 @@
       pricePerPerson: 48000,
       badge: "Trekker's Choice",
       location: "Diamer \u00b7 Nanga Parbat Base",
-      image: "../assets/images/fairymeadows.jpg",
+      image: "../assets/images/fairymeadowsM.jpg",
       imageAlt: "Fairy Meadows pine forest facing Nanga Parbat"
     },
     shogran: {
@@ -52,7 +52,7 @@
       pricePerPerson: 31500,
       badge: "Weekend Getaway",
       location: "Kaghan Valley \u00b7 Khyber Pakhtunkhwa",
-      image: "../assets/images/shogran.jpg",
+      image: "../assets/images/shogranM.jpg",
       imageAlt: "Shogran cedar hills and Siri Paye meadows"
     }
   };
