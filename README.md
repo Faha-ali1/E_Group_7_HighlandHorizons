@@ -66,4 +66,4 @@
 | Muhammad Abdullah (GitHub: codeabdullah007, early commits as abdullah-7576) | 26I-3255 | Login / Sign up, Find Your Trip, Reviews & FAQ; shared header & footer | Form validation, password strength meter, localStorage login, quiz scoring, rating calculator, review modal, FAQ accordion |
 | Manahil Adeel (GitHub: i263228-Manahil) | 26I-3228 | Booking, Price Calculator, Booking Confirmation | Dynamic destination cards, booking form validation, price calculator, confirmation state persistence, responsive design |
 | Qandeel Zainab (GitHub: qandeel-07) | 26I-3279 | Destinations, Destination Details, Gallery | Keyword search, region filter, URL-based details, photo filter, live photo count, lightbox |
-| Asher Maqsood (GitHub: [username]) | 26I-3246 | Tour Packages, Package Details, Compare Packages | [features] |
+| Asher Maqsood (GitHub: i263246) | 26I-3246 | Tour Packages, Package Details, Compare Packages | Package cards with search and filters, saved filter state, package details with itinerary, package comparison with validation, responsive layout |
