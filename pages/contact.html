@@ -78,10 +78,19 @@
                   id="hhContactMessage"
                   name="message"
                   rows="5"
+                  maxlength="500"
                   class="form-control hh-contact-input hh-contact-textarea"
-                  aria-describedby="hhContactMessageError"
+                  aria-describedby="hhContactMessageCounter hhContactMessageError"
                   required
                 ></textarea>
+                <div
+                  id="hhContactMessageCounter"
+                  class="hh-contact-counter hh-contact-counter--normal"
+                  aria-live="polite"
+                >
+                  <span id="hhContactCounterCount">0 / 500 characters</span>
+                  <span id="hhContactCounterRemaining">500 characters left</span>
+                </div>
                 <p id="hhContactMessageError" class="hh-contact-error" aria-live="polite" hidden></p>
               </div>
 
