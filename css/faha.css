@@ -222,6 +222,125 @@ body {
 }
 
 /* ==========================================================================
+   WHY CHOOSE US (index.html)
+   ========================================================================== */
+
+.hh-why-section {
+  background-color: var(--hh-cream);
+  border-top: 1px solid rgba(27, 94, 59, 0.14);
+  padding: 3.5rem 0 4.5rem;
+}
+
+.hh-why-header {
+  margin-bottom: 2.25rem;
+}
+
+.hh-why-eyebrow {
+  display: inline-block;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--hh-forest-green);
+  background-color: rgba(217, 179, 130, 0.3);
+  border: 1px solid rgba(217, 179, 130, 0.8);
+  border-radius: 999px;
+  padding: 0.3rem 0.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.hh-why-title {
+  font-family: var(--hh-font-serif);
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  font-weight: 700;
+  color: var(--hh-forest-green);
+  margin: 0;
+}
+
+.hh-why-card {
+  background-color: #ffffff;
+  border: 1px solid rgba(27, 94, 59, 0.2);
+  border-radius: 12px;
+  padding: 1.75rem 1.35rem 1.65rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 6px 18px rgba(27, 94, 59, 0.06);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.hh-why-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(27, 94, 59, 0.14);
+  border-color: rgba(27, 94, 59, 0.34);
+}
+
+.hh-why-badge {
+  width: 54px;
+  height: 54px;
+  border-radius: 12px;
+  background-color: rgba(217, 179, 130, 0.28);
+  border: 1px solid var(--hh-sand-beige);
+  color: var(--hh-forest-green);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.15rem;
+  flex-shrink: 0;
+}
+
+.hh-why-icon {
+  width: 26px;
+  height: 26px;
+  display: block;
+}
+
+.hh-why-card-title {
+  font-family: var(--hh-font-serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--hh-forest-green);
+  margin: 0 0 0.75rem;
+}
+
+.hh-why-card-title::after {
+  content: "";
+  display: block;
+  width: 36px;
+  height: 2.5px;
+  margin: 0.55rem auto 0;
+  background-color: var(--hh-sand-beige);
+  border-radius: 999px;
+}
+
+.hh-why-card-text {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--hh-olive-green);
+  margin: 0;
+}
+
+@media (min-width: 768px) {
+  .hh-why-section {
+    padding: 4.5rem 0 5.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hh-why-card {
+    transition: none;
+  }
+
+  .hh-why-card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
    ABOUT US PAGE (pages/about.html)
    ========================================================================== */
 
