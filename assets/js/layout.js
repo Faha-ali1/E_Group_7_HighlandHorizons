@@ -86,66 +86,6 @@
     });
   }
 
-  function initHeaderSearch(headerContainer) {
-    var triggers = headerContainer.querySelectorAll(".hh-search-trigger");
-    var panel = headerContainer.querySelector("#hhSearchPanel");
-    var input = headerContainer.querySelector("#hhSearchInput");
-    var form = headerContainer.querySelector(".hh-search-form");
-    var closeBtn = headerContainer.querySelector(".hh-search-close");
-    var status = headerContainer.querySelector("#hhSearchStatus");
-
-    if (!panel || !triggers.length) {
-      return;
-    }
-
-    function setExpanded(isOpen) {
-      panel.hidden = !isOpen;
-      triggers.forEach(function (btn) {
-        btn.setAttribute("aria-expanded", String(isOpen));
-      });
-
-      if (isOpen && input) {
-        input.focus();
-      } else if (status) {
-        status.hidden = true;
-        status.textContent = "";
-      }
-    }
-
-    triggers.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        setExpanded(panel.hidden);
-      });
-    });
-
-    if (closeBtn) {
-      closeBtn.addEventListener("click", function () {
-        setExpanded(false);
-      });
-    }
-
-    document.addEventListener("keydown", function (event) {
-      if (event.key === "Escape" && !panel.hidden) {
-        setExpanded(false);
-      }
-    });
-
-    if (form && input && status) {
-      form.addEventListener("submit", function (event) {
-        event.preventDefault();
-        var query = input.value.trim();
-        status.hidden = false;
-        if (!query) {
-          status.textContent = "Please type a destination or package name to search.";
-          input.focus();
-          return;
-        }
-        status.textContent =
-          'Search preview for "' + query + '" (static frontend demo — no backend connected).';
-      });
-    }
-  }
-
   function initHeaderMenu(headerContainer) {
     var navCollapse = headerContainer.querySelector("#hhMainNav");
     var toggler = headerContainer.querySelector(".hh-toggler");
@@ -221,7 +161,6 @@
     loadComponent("site-header", "components/header.html", basePath, function (headerEl) {
       highlightActiveNav(headerEl);
       initHeaderMenu(headerEl);
-      initHeaderSearch(headerEl);
     });
 
     loadComponent("site-footer", "components/footer.html", basePath);
