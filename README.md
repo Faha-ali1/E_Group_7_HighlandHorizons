@@ -78,4 +78,51 @@ HIGHLAND HORIZONS - NORTHERN PAKISTAN TOURISM WEBSITE (FEATURE LIST)
 
 - Category: User Interaction
 - Page: Gallery (gallery.html)
-- Description: Opens a clicked photograph in an enlarged lightbox modal showing the destination badge and photo title, with a close button to return to the gallery.# Highland-Horizons
+- Description: Opens a clicked photograph in an enlarged lightbox modal showing the destination badge and photo title, with a close button to return to the gallery.
+
+==============================================================
+CONTRIBUTION TABLE
+==============================================================
+
+Table 1: Member Contribution Summary
+
++--------------+-----------+---------------------------+---------------------------------------------+
+| Member Name  | Roll No.  | Pages Developed           | Responsibilities                            |
++--------------+-----------+---------------------------+---------------------------------------------+
+|QandeelZainab | 26i-3279  | Destinations              | Page layout (HTML), styling (CSS), search   |
+|              |           | Destination Details       | and filtering logic, dynamic content        |
+|              |           | Gallery                   | rendering, URL parameter handling, lightbox |
+|              |           |                           | and live photo count (JavaScript)           |
++--------------+-----------+---------------------------+---------------------------------------------+
+
+Table 2: Feature-Wise Contribution
+
++----+-------------------------------------------+---------------------------+----------------------------------------------+
+| #  | Feature                                   | Page                      | Files Implemented                            |
++----+-------------------------------------------+---------------------------+----------------------------------------------+
+| 1  | Destination Keyword Search                | destinations.html         | destinations.html, destinations.css,         |
+|    |                                           |                           | destinations.js                              |
+| 2  | Region-Based Destination Filtering        | destinations.html         | destinations.html, destinations.css,         |
+|    |                                           |                           | destinations.js                              |
+| 3  | Dynamic Popular Destinations Card Grid    | destinations.html         | destinations.html, destinations.css,         |
+|    |                                           |                           | destinations.js                              |
+| 4  | Empty Results Handling & Filter Reset     | destinations.html         | destinations.html, destinations.css,         |
+|    |                                           |                           | destinations.js                              |
+| 5  | URL-Based Destination Detail Loading      | destination-details.html  | destination-details.html,                    |
+|    |                                           |                           | destination-details.css,                     |
+|    |                                           |                           | destination-details.js                       |
+| 6  | Destination Overview & Quick Information  | destination-details.html  | destination-details.html,                    |
+|    | Panel                                     |                           | destination-details.css                      |
+| 7  | Places to Explore Showcase                | destination-details.html  | destination-details.html,                    |
+|    |                                           |                           | destination-details.css,                     |
+|    |                                           |                           | destination-details.js                       |
+| 8  | Things to Do Activity Highlights          | destination-details.html  | destination-details.html,                    |
+|    |                                           |                           | destination-details.css,                     |
+|    |                                           |                           | destination-details.js                       |
+| 9  | Destination-Specific Gallery Linking      | destination-details.html  | destination-details.html,                    |
+|    |                                           |                           | destination-details.js                       |
+| 10 | Destination-Based Photo Filtering         | gallery.html              | gallery.html, gallery.css, gallery.js        |
+| 11 | Live Photo Count Update                   | gallery.html              | gallery.html, gallery.js                     |
+| 12 | Responsive Photo Grid                     | gallery.html              | gallery.html, gallery.css, gallery.js        |
+| 13 | Lightbox Photo Preview                    | gallery.html              | gallery.html, gallery.css, gallery.js        |
++----+-------------------------------------------+---------------------------+----------------------------------------------+
