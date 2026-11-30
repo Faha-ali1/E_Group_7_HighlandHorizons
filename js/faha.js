@@ -11,13 +11,13 @@
     {
       key: "hunza",
       name: "Hunza",
-      image: "assets/images/hunza.jpg",
+      image: "assets/images/home-hunza.jpg",
       alt: "Photo of Hunza"
     },
     {
       key: "skardu",
       name: "Skardu",
-      image: "assets/images/skardu.jpg",
+      image: "assets/images/home-skardu.jpg",
       alt: "Photo of Skardu"
     },
     {
