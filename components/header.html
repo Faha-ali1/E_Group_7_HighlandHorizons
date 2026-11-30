@@ -22,21 +22,8 @@
         </span>
       </a>
 
-      <!-- Utility controls visible on all screen sizes: Search, Sign in (tablet/desktop), Hamburger -->
+      <!-- Utility controls visible on all screen sizes: Sign in (tablet/desktop), Hamburger -->
       <div class="hh-header-controls d-flex align-items-center">
-        <button
-          type="button"
-          class="hh-icon-btn hh-search-trigger"
-          aria-label="Toggle search"
-          aria-expanded="false"
-          aria-controls="hhSearchPanel"
-        >
-          <svg class="hh-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="10.5" cy="10.5" r="7.5" stroke="currentColor" stroke-width="1.8" />
-            <line x1="16.2" y1="16.2" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
-          </svg>
-        </button>
-
         <a
           class="btn hh-signin-btn d-none d-md-inline-flex"
           data-hh-page="login-signup"
@@ -164,23 +151,4 @@
       </div>
     </div>
   </nav>
-
-  <!-- Simple toggleable search bar (no backend) -->
-  <div class="hh-search-panel" id="hhSearchPanel" hidden>
-    <div class="hh-search-inner container-fluid">
-      <form class="hh-search-form" role="search" novalidate>
-        <label for="hhSearchInput" class="visually-hidden">Search Highland Horizons</label>
-        <input
-          type="search"
-          id="hhSearchInput"
-          class="form-control hh-search-input"
-          placeholder="Search destinations or tour packages..."
-          autocomplete="off"
-        >
-        <button type="submit" class="btn hh-search-submit">Search</button>
-        <button type="button" class="btn hh-search-close" aria-label="Close search">&times;</button>
-      </form>
-      <p class="hh-search-status mb-0" id="hhSearchStatus" aria-live="polite" hidden></p>
-    </div>
-  </div>
 </header>
