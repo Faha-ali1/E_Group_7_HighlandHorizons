@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare Highland Horizons tour packages side by side across Northern Pakistan. Review pricing, duration, hotels, meals, and guided support.">
+  <title>Compare Packages — Highland Horizons</title>
+
+  <!-- Favicon referencing existing logo asset -->
+  <link rel="icon" type="image/svg+xml" href="../assets/images/logo.svg">
+
+  <!--
+    Required shared CSS dependencies for all Highland Horizons pages:
+    1. Bootstrap 5.3 CSS (must load before layout.css)
+    2. assets/css/layout.css (automatically imports Libre Baskerville 400 & 700 and defines shared tokens)
+  -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="../assets/css/layout.css">
+
+  <!-- Page-specific typography and styling -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/compare-packages.css">
+</head>
+<body class="cp-body" data-hh-active-page="tour-packages">
+  <!-- Shared Header Placeholder -->
+  <div id="site-header"></div>
+
+  <main class="cp-main" id="cp-main-content">
+    <div class="cp-container">
+
+      <!-- Navigation & Back Link -->
+      <nav class="cp-nav-bar" aria-label="Page navigation">
+        <a href="tour-packages.html" class="cp-back-link" id="cp-back-link">
+          <svg class="cp-back-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="12 19 5 12 12 5"></polyline>
+          </svg>
+          <span>Back to Tour Packages</span>
+        </a>
+      </nav>
+
+      <!-- Centred Heading (per prototype) -->
+      <header class="cp-page-header">
+        <h1 class="cp-page-title">Compare Packages</h1>
+        <p class="cp-page-subtitle">Select two different packages below to compare prices, durations, and included services side by side.</p>
+      </header>
+
+      <!-- Comparison Selection Controls Card -->
+      <section class="cp-controls-card" aria-label="Package comparison selection">
+        <div class="cp-dropdowns-row">
+          <!-- Package 1 Selection Dropdown -->
+          <div class="cp-dropdown-group">
+            <label for="cp-select-p1" class="cp-dropdown-label">First Package</label>
+            <div class="cp-select-wrapper">
+              <select id="cp-select-p1" class="cp-select" aria-describedby="cp-status-message">
+                <option value="">Select package</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Decorative divider / VS indicator -->
+          <div class="cp-vs-badge" aria-hidden="true">VS</div>
+
+          <!-- Package 2 Selection Dropdown -->
+          <div class="cp-dropdown-group">
+            <label for="cp-select-p2" class="cp-dropdown-label">Second Package</label>
+            <div class="cp-select-wrapper">
+              <select id="cp-select-p2" class="cp-select" aria-describedby="cp-status-message">
+                <option value="">Select package</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Centred "Compare Now" Button -->
+        <div class="cp-action-row">
+          <button type="button" id="cp-btn-compare" class="cp-btn cp-btn--primary">
+            Compare Now
+          </button>
+        </div>
+
+        <!-- Status & Validation Message (Live feedback for all 4 states) -->
+        <div id="cp-status-message" class="cp-status-message" role="status" aria-live="polite" hidden></div>
+      </section>
+
+      <!-- Side-by-Side Comparison Table Section -->
+      <section id="cp-table-section" class="cp-table-section" aria-label="Comparison results" hidden>
+        <div class="cp-table-card">
+          <div class="cp-table-responsive">
+            <table class="cp-table" id="cp-comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col" class="cp-th cp-th--feature">Feature</th>
+                  <th scope="col" class="cp-th cp-th--pkg1" id="cp-th-p1">Package 1</th>
+                  <th scope="col" class="cp-th cp-th--pkg2" id="cp-th-p2">Package 2</th>
+                </tr>
+              </thead>
+              <tbody id="cp-table-body">
+                <!-- Dynamically populated rows by JavaScript -->
+              </tbody>
+            </table>
+          </div>
+
+          <!-- Bottom Action Links for Compared Packages -->
+          <div class="cp-table-footer" id="cp-table-footer">
+            <!-- Dynamically populated view details / booking buttons -->
+          </div>
+        </div>
+      </section>
+
+      <!-- NoScript Fallback -->
+      <noscript>
+        <div class="cp-controls-card text-center">
+          <h2 class="h5 text-danger mb-2">JavaScript Required</h2>
+          <p class="mb-3">Please enable JavaScript in your browser to select and compare Highland Horizons packages side by side.</p>
+          <a href="tour-packages.html" class="cp-btn cp-btn--primary">Back to Tour Packages</a>
+        </div>
+      </noscript>
+
+    </div>
+  </main>
+
+  <!-- Shared Footer Placeholder -->
+  <div id="site-footer"></div>
+
+  <!--
+    Required shared JavaScript dependencies for all Highland Horizons pages:
+    1. Bootstrap 5.3 Bundle JS (includes Popper for dropdowns and mobile collapse)
+    2. assets/js/layout.js (loads components/header.html and components/footer.html via fetch())
+  -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../assets/js/layout.js"></script>
+
+  <!-- Page-specific script -->
+  <script src="../js/compare-packages.js" defer></script>
+</body>
+</html>
