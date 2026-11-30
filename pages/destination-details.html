@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hunza Valley — Destination Details | Highland Horizons</title>
+
+  <!-- Shared CSS dependencies (Bootstrap 5.3 before layout.css) -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+    crossorigin="anonymous"
+  >
+  <link rel="stylesheet" href="../assets/css/layout.css">
+  <link rel="stylesheet" href="../assets/css/destination-details.css">
+</head>
+<body data-hh-active-page="destination-details">
+  <!-- Shared Header (dynamically refreshed by assets/js/layout.js over HTTP; fallback for file:// viewing) -->
+  <div id="site-header">
+    <header class="hh-header">
+      <nav class="navbar hh-navbar" aria-label="Main navigation">
+        <div class="hh-header-inner container-fluid">
+          <a
+            class="hh-brand text-decoration-none"
+            data-hh-page="home"
+            data-hh-href="#"
+            href="#"
+            title="Home (page path pending confirmation)"
+          >
+            <img
+              src="../assets/images/logo.svg"
+              data-hh-src="assets/images/logo.svg"
+              alt="Highland Horizons mountain logo"
+              class="hh-header-logo"
+            >
+            <span class="hh-brand-divider d-none d-lg-block" aria-hidden="true"></span>
+            <span class="hh-brand-text">
+              <span class="hh-brand-title">HIGHLAND <span class="d-block d-lg-inline">HORIZONS</span></span>
+              <span class="hh-brand-tagline d-none d-lg-block">FIND YOUR WAY NORTH</span>
+            </span>
+          </a>
+
+          <div class="hh-header-controls d-flex align-items-center">
+            <button
+              type="button"
+              class="hh-icon-btn hh-search-trigger"
+              aria-label="Toggle search"
+              aria-expanded="false"
+              aria-controls="hhSearchPanel"
+            >
+              <svg class="hh-search-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="10.5" cy="10.5" r="7.5" stroke="currentColor" stroke-width="1.8" />
+                <line x1="16.2" y1="16.2" x2="21.5" y2="21.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <a
+              class="btn hh-signin-btn d-none d-md-inline-flex"
+              data-hh-page="login-signup"
+              data-hh-href="#"
+              href="#"
+            >Sign in</a>
+
+            <button
+              class="navbar-toggler hh-toggler"
+              type="button"
+              data-bs-toggle="collapse"
+              data-bs-target="#hhMainNav"
+              aria-controls="hhMainNav"
+              aria-expanded="false"
+              aria-label="Toggle navigation menu"
+            >
+              <svg class="hh-hamburger-icon" viewBox="0 0 24 18" fill="none" aria-hidden="true">
+                <line x1="1" y1="2" x2="23" y2="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="1" y1="9" x2="23" y2="9" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                <line x1="1" y1="16" x2="23" y2="16" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="collapse navbar-collapse hh-nav-collapse" id="hhMainNav">
+            <div class="hh-nav-drawer">
+              <ul class="navbar-nav hh-nav-list">
+                <li class="nav-item">
+                  <a class="nav-link hh-nav-link" data-hh-page="home" data-hh-href="#" href="#">Home</a>
+                </li>
+
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link hh-nav-link dropdown-toggle hh-dropdown-toggle active"
+                    href="#"
+                    id="hhDestinationsDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <span>Destinations</span>
+                    <svg class="hh-chevron-icon" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                      <path d="M1.5 1.5L6 6L10.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                  <ul class="dropdown-menu hh-dropdown-menu" aria-labelledby="hhDestinationsDropdown">
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="destinations" data-hh-href="pages/destinations.html" href="destinations.html">Destinations</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item active" aria-current="page" data-hh-page="destination-details" data-hh-href="pages/destination-details.html" href="destination-details.html">Destination Details</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="gallery" data-hh-href="pages/gallery.html" href="gallery.html">Gallery</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="find-your-trip" data-hh-href="#" href="#">Find Your Trip</a></li>
+                  </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link hh-nav-link dropdown-toggle hh-dropdown-toggle"
+                    href="#"
+                    id="hhPackagesDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <span>Tour Packages</span>
+                    <svg class="hh-chevron-icon" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                      <path d="M1.5 1.5L6 6L10.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                  <ul class="dropdown-menu hh-dropdown-menu" aria-labelledby="hhPackagesDropdown">
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="tour-packages" data-hh-href="#" href="#">Tour Packages</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="package-details" data-hh-href="#" href="#">Package Details</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="compare-packages" data-hh-href="#" href="#">Compare Packages</a></li>
+                  </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link hh-nav-link dropdown-toggle hh-dropdown-toggle"
+                    href="#"
+                    id="hhBookingDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <span>Booking</span>
+                    <svg class="hh-chevron-icon" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                      <path d="M1.5 1.5L6 6L10.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                  <ul class="dropdown-menu hh-dropdown-menu" aria-labelledby="hhBookingDropdown">
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="booking" data-hh-href="#" href="#">Booking</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="price-calculator" data-hh-href="#" href="#">Price Calculator</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="booking-confirmation" data-hh-href="#" href="#">Booking Confirmation</a></li>
+                  </ul>
+                </li>
+
+                <li class="nav-item dropdown">
+                  <a
+                    class="nav-link hh-nav-link dropdown-toggle hh-dropdown-toggle"
+                    href="#"
+                    id="hhMoreDropdown"
+                    role="button"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                  >
+                    <span>More</span>
+                    <svg class="hh-chevron-icon" viewBox="0 0 12 8" fill="none" aria-hidden="true">
+                      <path d="M1.5 1.5L6 6L10.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                  </a>
+                  <ul class="dropdown-menu hh-dropdown-menu" aria-labelledby="hhMoreDropdown">
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="about-us" data-hh-href="#" href="#">About Us</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="contact" data-hh-href="#" href="#">Contact</a></li>
+                    <li><a class="dropdown-item hh-dropdown-item" data-hh-page="reviews-faq" data-hh-href="#" href="#">Reviews &amp; FAQ</a></li>
+                  </ul>
+                </li>
+              </ul>
+
+              <div class="hh-nav-actions d-md-none">
+                <a class="btn hh-signin-btn" data-hh-page="login-signup" data-hh-href="#" href="#">Sign in</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div class="hh-search-panel" id="hhSearchPanel" hidden>
+        <div class="hh-search-inner container-fluid">
+          <form class="hh-search-form" role="search" novalidate>
+            <label for="hhSearchInput" class="visually-hidden">Search Highland Horizons</label>
+            <input
+              type="search"
+              id="hhSearchInput"
+              class="form-control hh-search-input"
+              placeholder="Search destinations or tour packages..."
+              autocomplete="off"
+            >
+            <button type="submit" class="btn hh-search-submit">Search</button>
+            <button type="button" class="btn hh-search-close" aria-label="Close search">&times;</button>
+          </form>
+          <p class="hh-search-status mb-0" id="hhSearchStatus" aria-live="polite" hidden></p>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <!-- 1. Hero Section -->
+    <section class="hh-detail-hero" aria-labelledby="heroHeading">
+      <img
+        id="heroImage"
+        src="../assets/images/hunza.jpg"
+        alt="Turquoise river winding past steep mountains, tall green trees, and a bridge in Hunza Valley"
+        class="hh-detail-hero-img"
+      >
+      <div class="hh-detail-hero-overlay" aria-hidden="true"></div>
+      <div class="hh-detail-hero-content">
+        <h1 id="heroHeading" class="hh-detail-hero-title">Hunza Valley</h1>
+        <p id="heroSubtitle" class="hh-detail-hero-subtitle">Where Nature Meets Peace</p>
+      </div>
+    </section>
+
+    <div class="hh-detail-content">
+      <div class="container hh-detail-container">
+        <nav class="hh-back-nav" aria-label="Breadcrumb">
+          <a href="destinations.html" class="hh-back-link">&larr; Back to Destinations</a>
+        </nav>
+
+        <!-- Friendly notice shown only if an invalid ?destination= parameter is entered -->
+        <div id="destinationFallbackNotice" class="hh-fallback-notice" role="status" hidden>
+          The requested destination was not found, so we are showing <strong>Hunza Valley</strong>.
+          You can also browse all places on the <a href="destinations.html">Destinations page</a>.
+        </div>
+
+        <!-- 2. About Destination -->
+        <section class="hh-detail-section" aria-labelledby="aboutHeading">
+          <div class="hh-section-header">
+            <h2 id="aboutHeading" class="hh-section-title">About Hunza Valley</h2>
+          </div>
+
+          <div id="aboutContent" class="hh-about-card">
+            <p class="hh-about-text">
+              Nestled in the Karakoram mountains of Gilgit-Baltistan, Hunza Valley is renowned for its
+              snow-dusted peaks, bright turquoise waters, and serene terraced villages. Framed by towering
+              mountains such as Rakaposhi and Ultar Sar, the valley shifts gently with the seasons — from
+              blossoming apricot orchards in spring to crisp golden leaves in autumn.
+            </p>
+            <p class="hh-about-text">
+              Along with its dramatic landscapes, Hunza is cherished for its welcoming local communities,
+              historic hillside forts, and rich northern heritage. Whether you are admiring sunrise over
+              jagged ridges or strolling along peaceful stone pathways, Hunza offers a timeless sense of calm.
+            </p>
+          </div>
+        </section>
+
+        <!-- 3. Quick Information -->
+        <section class="hh-detail-section" aria-labelledby="quickInfoHeading">
+          <div class="hh-section-header">
+            <h2 id="quickInfoHeading" class="hh-section-title">Quick Information</h2>
+          </div>
+
+          <div class="row row-cols-1 row-cols-md-2 g-4">
+            <div class="col">
+              <div class="hh-info-card">
+                <div class="hh-info-icon-box" aria-hidden="true">
+                  <svg class="hh-info-icon" viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="4.5" width="18" height="16.5" rx="2" stroke="currentColor" stroke-width="1.8" />
+                    <line x1="3" y1="9.5" x2="21" y2="9.5" stroke="currentColor" stroke-width="1.8" />
+                    <line x1="8" y1="2.5" x2="8" y2="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                    <line x1="16" y1="2.5" x2="16" y2="6.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="hh-info-label">Best Time to Visit</span>
+                  <h3 id="bestTimeValue" class="hh-info-value">Spring / Summer</h3>
+                  <p id="bestTimeNote" class="hh-info-note">
+                    Ideal months for clear mountain views, apricot blossoms, and open highland roads.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="hh-info-card">
+                <div class="hh-info-icon-box" aria-hidden="true">
+                  <svg class="hh-info-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 21C12 21 18.5 14.5 18.5 9.5C18.5 5.91015 15.5899 3 12 3C8.41015 3 5.5 5.91015 5.5 9.5C5.5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="hh-info-label">Region</span>
+                  <h3 id="regionValue" class="hh-info-value">Gilgit-Baltistan</h3>
+                  <p id="regionNote" class="hh-info-note">
+                    Located in Northern Pakistan along the scenic Karakoram Highway.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Places to Explore (populated by assets/js/destination-details.js) -->
+        <section class="hh-detail-section" aria-labelledby="placesToExploreHeading">
+          <div class="hh-section-header">
+            <h2 id="placesToExploreHeading" class="hh-section-title">Places to Explore</h2>
+          </div>
+
+          <div id="placesGrid" class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4 justify-content-center">
+            <div class="col">
+              <article class="hh-place-card">
+                <div class="hh-place-media">
+                  <img
+                    src="../assets/images/hunza-attabad.jpg"
+                    alt="Bright turquoise water of Attabad Lake surrounded by steep rocky mountains in Hunza"
+                    class="hh-place-img"
+                    style="object-position: center 78%;"
+                  >
+                </div>
+                <div class="hh-place-body">
+                  <h3 class="hh-place-title">Attabad Lake</h3>
+                  <p class="hh-place-desc">
+                    Famous for its vivid turquoise water surrounded by dramatic rocky cliffs, offering quiet boat rides and unforgettable mountain reflections.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="hh-place-card">
+                <div class="hh-place-media">
+                  <img
+                    src="../assets/images/hunza-passu.jpg"
+                    alt="Jagged cathedral-shaped peaks of Passu Cones rising above Upper Hunza"
+                    class="hh-place-img"
+                  >
+                </div>
+                <div class="hh-place-body">
+                  <h3 class="hh-place-title">Passu Cones</h3>
+                  <p class="hh-place-desc">
+                    Iconic cathedral-shaped mountain peaks rising sharply above Upper Hunza, best admired along the Karakoram Highway near Passu village.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="hh-place-card">
+                <div class="hh-place-media">
+                  <img
+                    src="../assets/images/hunza-karimabad.jpg"
+                    alt="Hillside town of Karimabad overlooking green orchards and snow-covered mountain peaks"
+                    class="hh-place-img"
+                  >
+                </div>
+                <div class="hh-place-body">
+                  <h3 class="hh-place-title">Karimabad</h3>
+                  <p class="hh-place-desc">
+                    The lively cultural heart of Hunza, home to historic Baltit Fort, cozy craft bazaars, and panoramic viewpoints overlooking Rakaposhi.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="hh-place-card">
+                <div class="hh-place-media">
+                  <img
+                    src="../assets/images/hunza-khunjrab pass.jpg"
+                    alt="Khunjerab Pass border gateway framed by snow-dusted peaks in Upper Hunza"
+                    class="hh-place-img"
+                  >
+                </div>
+                <div class="hh-place-body">
+                  <h3 class="hh-place-title">Khunjerab Pass</h3>
+                  <p class="hh-place-desc">
+                    The highest paved international border crossing in the world, set amid dramatic alpine plateaus and snow-capped Karakoram peaks.
+                  </p>
+                </div>
+              </article>
+            </div>
+
+            <div class="col">
+              <article class="hh-place-card">
+                <div class="hh-place-media">
+                  <img
+                    src="../assets/images/hunza-ganish khun village.jpg"
+                    alt="Historic carved wooden houses and stone foundations in Ganish Khun Village beneath snowy Hunza peaks"
+                    class="hh-place-img"
+                  >
+                </div>
+                <div class="hh-place-body">
+                  <h3 class="hh-place-title">Ganish Khun Village</h3>
+                  <p class="hh-place-desc">
+                    One of Hunza's oldest historic settlements, celebrated for centuries-old carved timber structures, stone pathways, and quiet valley views.
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Things to Do (populated by assets/js/destination-details.js) -->
+        <section class="hh-detail-section" aria-labelledby="thingsToDoHeading">
+          <div class="hh-section-header">
+            <h2 id="thingsToDoHeading" class="hh-section-title">Things to Do</h2>
+          </div>
+
+          <div id="thingsToDoGrid" class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col">
+              <div class="hh-activity-card">
+                <div class="hh-activity-icon-box" aria-hidden="true">
+                  <svg class="hh-activity-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M3 19L9 10L13.5 16L16.5 12L21 19H3Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <circle cx="17" cy="7" r="2" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </div>
+                <h3 class="hh-activity-title">Sightseeing</h3>
+                <p class="hh-activity-desc">
+                  Take in sweeping views of snow-covered peaks, glacial valleys, and terraced apricot orchards.
+                </p>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="hh-activity-card">
+                <div class="hh-activity-icon-box" aria-hidden="true">
+                  <svg class="hh-activity-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 8.5C4 7.67157 4.67157 7 5.5 7H8L9.5 5H14.5L16 7H18.5C19.3284 7 20 7.67157 20 8.5V17.5C20 18.3284 19.3284 19 18.5 19H5.5C4.67157 19 4 18.3284 4 17.5V8.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <circle cx="12" cy="13" r="3.2" stroke="currentColor" stroke-width="1.8" />
+                  </svg>
+                </div>
+                <h3 class="hh-activity-title">Photography</h3>
+                <p class="hh-activity-desc">
+                  Capture golden hour light on the Passu Cones, turquoise reflections at Attabad Lake, and starlit mountain skies.
+                </p>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="hh-activity-card">
+                <div class="hh-activity-icon-box" aria-hidden="true">
+                  <svg class="hh-activity-icon" viewBox="0 0 24 24" fill="none">
+                    <path d="M4 20V10L12 4L20 10V20H4Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                    <path d="M9.5 20V14H14.5V20" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  </svg>
+                </div>
+                <h3 class="hh-activity-title">Exploring local culture</h3>
+                <p class="hh-activity-desc">
+                  Visit heritage forts, browse handmade crafts in Karimabad, and experience warm local hospitality and traditional dishes.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 6. Gallery Button -->
+        <section id="galleryCtaSection" class="hh-gallery-cta" aria-label="Hunza Valley gallery link">
+          <a
+            id="destinationGalleryLink"
+            href="gallery.html?destination=hunza"
+            data-hh-page="gallery"
+            class="btn hh-gallery-btn"
+          >
+            View Hunza Gallery &rarr;
+          </a>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shared Footer (dynamically refreshed by assets/js/layout.js over HTTP; fallback for file:// viewing) -->
+  <div id="site-footer">
+    <footer class="hh-footer">
+      <div class="hh-footer-inner container-fluid">
+        <div class="row hh-footer-grid g-0">
+          <div class="col-12 col-lg-3 hh-footer-col hh-footer-brand-col">
+            <a
+              class="hh-footer-brand text-decoration-none d-inline-block"
+              data-hh-page="home"
+              data-hh-href="#"
+              href="#"
+              title="Home (page path pending confirmation)"
+            >
+              <img
+                src="../assets/images/logo.svg"
+                data-hh-src="assets/images/logo.svg"
+                alt="Highland Horizons mountain logo"
+                class="hh-footer-logo"
+              >
+              <span class="hh-footer-brand-title d-block">HIGHLAND<br>HORIZONS</span>
+            </a>
+            <p class="hh-footer-description mb-0">
+              Thoughtful journeys through<br>
+              the mountains of Northern Pakistan.
+            </p>
+          </div>
+
+          <div class="col-6 col-lg-3 hh-footer-col hh-footer-divided-col hh-footer-explore-col">
+            <h2 class="hh-footer-heading">EXPLORE</h2>
+            <ul class="list-unstyled hh-footer-links mb-0">
+              <li><a data-hh-page="home" data-hh-href="#" href="#">Home</a></li>
+              <li><a data-hh-page="destinations" data-hh-href="pages/destinations.html" href="destinations.html">Destinations</a></li>
+              <li><a data-hh-page="destination-details" data-hh-href="pages/destination-details.html" href="destination-details.html">Destination Details</a></li>
+              <li><a data-hh-page="gallery" data-hh-href="pages/gallery.html" href="gallery.html">Gallery</a></li>
+              <li><a data-hh-page="find-your-trip" data-hh-href="#" href="#">Find Your Trip</a></li>
+            </ul>
+          </div>
+
+          <div class="col-6 col-lg-3 hh-footer-col hh-footer-divided-col hh-footer-packages-col">
+            <h2 class="hh-footer-heading">PACKAGES &amp; BOOKING</h2>
+            <ul class="list-unstyled hh-footer-links mb-0">
+              <li><a data-hh-page="tour-packages" data-hh-href="#" href="#">Tour Packages</a></li>
+              <li><a data-hh-page="package-details" data-hh-href="#" href="#">Package Details</a></li>
+              <li><a data-hh-page="compare-packages" data-hh-href="#" href="#">Compare Packages</a></li>
+              <li><a data-hh-page="booking" data-hh-href="#" href="#">Booking</a></li>
+              <li><a data-hh-page="price-calculator" data-hh-href="#" href="#">Price Calculator</a></li>
+              <li><a data-hh-page="booking-confirmation" data-hh-href="#" href="#">Booking Confirmation</a></li>
+            </ul>
+          </div>
+
+          <div class="col-12 col-lg-3 hh-footer-col hh-footer-divided-col hh-footer-contact-col">
+            <h2 class="hh-footer-heading">INFORMATION &amp; CONTACT</h2>
+            <ul class="list-unstyled hh-footer-links mb-3">
+              <li><a data-hh-page="about-us" data-hh-href="#" href="#">About Us</a></li>
+              <li><a data-hh-page="contact" data-hh-href="#" href="#">Contact</a></li>
+              <li><a data-hh-page="reviews-faq" data-hh-href="#" href="#">Reviews &amp; FAQ</a></li>
+            </ul>
+
+            <ul class="list-unstyled hh-footer-contact-list mb-0">
+              <li class="hh-contact-emails-row">
+                <svg class="hh-contact-icon hh-contact-email-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <rect x="2.5" y="5" width="19" height="14" rx="1.5" stroke="currentColor" stroke-width="1.6" />
+                  <path d="M3 6L12 13L21 6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+                <ul class="list-unstyled hh-contact-email-list mb-0">
+                  <li><a href="mailto:i263255@isb.nu.edu.pk" class="hh-contact-item">i263255@isb.nu.edu.pk</a></li>
+                  <li><a href="mailto:i263258@isb.nu.edu.pk" class="hh-contact-item">i263258@isb.nu.edu.pk</a></li>
+                  <li><a href="mailto:i263228@isb.nu.edu.pk" class="hh-contact-item">i263228@isb.nu.edu.pk</a></li>
+                  <li><a href="mailto:i263279@isb.nu.edu.pk" class="hh-contact-item">i263279@isb.nu.edu.pk</a></li>
+                  <li><a href="mailto:i263246@isb.nu.edu.pk" class="hh-contact-item">i263246@isb.nu.edu.pk</a></li>
+                </ul>
+              </li>
+              <li>
+                <span class="hh-contact-item">
+                  <svg class="hh-contact-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <path d="M12 21C12 21 18.5 14.5 18.5 9.5C18.5 5.91015 15.5899 3 12 3C8.41015 3 5.5 5.91015 5.5 9.5C5.5 14.5 12 21 12 21Z" stroke="currentColor" stroke-width="1.6" />
+                    <circle cx="12" cy="9.5" r="2.5" stroke="currentColor" stroke-width="1.6" />
+                  </svg>
+                  <span>Islamabad, Pakistan</span>
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <hr class="hh-footer-bottom-rule">
+
+        <p class="hh-footer-copyright mb-0">&copy; 2026 Highland Horizons</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Shared JavaScript dependencies -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+    crossorigin="anonymous"
+  ></script>
+  <script src="../assets/js/layout.js"></script>
+  <script src="../assets/js/destination-details.js"></script>
+</body>
+</html>
