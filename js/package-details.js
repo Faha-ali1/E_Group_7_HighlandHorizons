@@ -66,10 +66,12 @@
       imageAlt: "Majestic view of Hunza Valley terraced orchards, traditional stone settlements, and snow-capped Karakoram peaks",
       imageSrc: "../images/packages/hunza-valley.jpg",
       attribution: {
-        photographer: "",
-        sourceUrl: "",
-        license: "",
-        licenseUrl: ""
+        title: "An autumn morning, Karimabad, Hunza",
+        photographer: "Adnan Kakazai",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:An_autumn_morning,_Karimabad,_Hunza.jpg",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        modifications: "Resized and compressed for web optimization"
       },
       itinerary: [
         {
@@ -115,10 +117,12 @@
       imageAlt: "Serene glacial lake and rocky mountain backdrop in Skardu, Gilgit-Baltistan",
       imageSrc: "../images/packages/skardu.jpg",
       attribution: {
-        photographer: "",
-        sourceUrl: "",
-        license: "",
-        licenseUrl: ""
+        title: "Upper kachura lake, skardu, baltistan",
+        photographer: "Uzair889",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Upper_kachura_lake,_skardu,_baltistan.jpg",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        modifications: ""
       },
       itinerary: [
         {
@@ -174,10 +178,12 @@
       imageAlt: "Lush green alpine grassland of Fairy Meadows with the massive north face of Nanga Parbat rising in the distance",
       imageSrc: "../images/packages/fairy-meadows.jpg",
       attribution: {
-        photographer: "",
-        sourceUrl: "",
-        license: "",
-        licenseUrl: ""
+        title: "Fairy Meadows, Raikot, Pakistan at dusk",
+        photographer: "Hamza Hassan",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Fairy_Meadows,_Raikot,_Pakistan_at_dusk.jpg",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        modifications: "Resized and compressed for web optimization"
       },
       itinerary: [
         {
@@ -228,10 +234,12 @@
       imageAlt: "Verdant mountain valley and clear winding river of Swat, Khyber Pakhtunkhwa",
       imageSrc: "../images/packages/swat.jpg",
       attribution: {
-        photographer: "",
-        sourceUrl: "",
-        license: "",
-        licenseUrl: ""
+        title: "Swat River in Kalam, Honeymoon Hotel in Swat Valley, Pakistan",
+        photographer: "Designer429",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Swat_River_in_Kalam,_Honeymoon_Hotel_in_Swat_Valley,_Pakistan.jpg",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        modifications: "Resized and compressed for web optimization"
       },
       itinerary: [
         {
@@ -267,10 +275,12 @@
       imageAlt: "Turquoise mountain lake surrounded by rugged jagged peaks in Kaghan Valley",
       imageSrc: "../images/packages/naran-kaghan.jpg",
       attribution: {
-        photographer: "",
-        sourceUrl: "",
-        license: "",
-        licenseUrl: ""
+        title: "Lake Saif Ul Malook, Naran, Kaghan Valley",
+        photographer: "Faraz110",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Lake_Saif_Ul_Malook,_Naran,_Kaghan_Valley.JPG",
+        license: "CC BY-SA 3.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/3.0/",
+        modifications: "Resized and compressed for web optimization"
       },
       itinerary: [
         {
@@ -311,10 +321,12 @@
       imageAlt: "Rolling green plateau and dense pine forests of Shogran overlooking Makra Peak",
       imageSrc: "../images/packages/shogran.jpg",
       attribution: {
-        photographer: "",
-        sourceUrl: "",
-        license: "",
-        licenseUrl: ""
+        title: "Meadows of Siri Paye in Shogran",
+        photographer: "Faisal Iqbal",
+        sourceUrl: "https://commons.wikimedia.org/wiki/File:Meadows_of_Siri_Paye_in_Shogran.jpg",
+        license: "CC BY-SA 4.0",
+        licenseUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+        modifications: ""
       },
       itinerary: [
         {
@@ -454,12 +466,15 @@
     // Render image attribution if photographer or source details are provided
     if (dom.imageAttribution) {
       if (pkg.attribution && (pkg.attribution.photographer || pkg.attribution.sourceUrl)) {
-        let attributionHtml = "Photo: ";
+        const photoTitle = pkg.attribution.title ? `"${pkg.attribution.title}"` : "Photograph";
+        let attributionHtml = `Photo: `;
         if (pkg.attribution.sourceUrl) {
-          attributionHtml += `<a href="${pkg.attribution.sourceUrl}" target="_blank" rel="noopener noreferrer">${pkg.attribution.photographer || "Source"}</a>`;
+          attributionHtml += `<a href="${pkg.attribution.sourceUrl}" target="_blank" rel="noopener noreferrer">${photoTitle}</a> by `;
         } else {
-          attributionHtml += `<span>${pkg.attribution.photographer}</span>`;
+          attributionHtml += `<span>${photoTitle}</span> by `;
         }
+
+        attributionHtml += `<span>${pkg.attribution.photographer || "Unknown"}</span>`;
 
         if (pkg.attribution.license) {
           if (pkg.attribution.licenseUrl) {
@@ -467,6 +482,10 @@
           } else {
             attributionHtml += ` &middot; <span>${pkg.attribution.license}</span>`;
           }
+        }
+
+        if (pkg.attribution.modifications) {
+          attributionHtml += ` &middot; <span>${pkg.attribution.modifications}</span>`;
         }
 
         dom.imageAttribution.innerHTML = attributionHtml;
